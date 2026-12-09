@@ -1,6 +1,7 @@
 // src/lib/degreeAnalyzer.ts
 
 import { Key, Chord } from "tonal";
+import { resolveQualityKey as resolveQuality } from "./music/theory";
 
 // 異名同音（エンハーモニック）ペアの対応マップ
 const ENHARMONIC_ALIASES: Record<string, string> = {
@@ -14,24 +15,6 @@ const ENHARMONIC_ALIASES: Record<string, string> = {
 };
 
 // ── ダイアトニック・クオリティ互換チェック ──────────────────
-
-// quality 文字列を正規キーに変換（chordParser の resolveQualityKey と同等）
-function resolveQuality(quality: string): string {
-  if (!quality) return "";
-  if (quality.includes("m7b5")) return "m7b5";
-  if (quality.includes("dim7")) return "dim7";
-  if (quality.includes("dim"))  return "dim";
-  if (quality.includes("aug"))  return "aug";
-  if (quality.includes("maj7") || quality.includes("M7")) return "maj7";
-  if (quality.includes("m7"))   return "m7";
-  if (quality.includes("m"))    return "m";
-  if (quality.includes("7"))    return "7";
-  if (quality.includes("sus4")) return "sus4";
-  if (quality.includes("sus2")) return "sus2";
-  if (quality.includes("6"))    return "6";
-  if (quality.includes("add9") || quality.includes("add2")) return "add9";
-  return "";
-}
 
 // 度数ラベルに対して期待されるクオリティのリスト
 const DIATONIC_QUALITIES: Record<string, string[]> = {

@@ -1,22 +1,14 @@
 // src/lib/bassPlayUtils.ts
 
 import type { ChordToken, BassPlay } from "../types";
-
-const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-const NOTE_ALIASES: Record<string, string> = {
-  Db: "C#", Eb: "D#", Gb: "F#", Ab: "G#", Bb: "A#",
-};
+import { normalizeNote, noteAt, noteIndex } from "./music/theory";
 
 function normalizeRoot(root: string): string {
-  return NOTE_ALIASES[root] ?? root;
+  return normalizeNote(root);
 }
 
 function rootIdx(root: string): number {
-  return NOTES.indexOf(normalizeRoot(root));
-}
-
-function noteAt(idx: number): string {
-  return NOTES[((idx % 12) + 12) % 12];
+  return noteIndex(root);
 }
 
 // 最短経路での半音距離（正=上、負=下）
@@ -51,7 +43,7 @@ function approachNote(target: string): string {
 
 /**
  * キー・カポ・チューニングオフセットから実音キーを計算
- * 例: key="G", capo=2, capoOffset=-1 → "A"（G+2-1=A）
+ * 例: key="G", capo=2, capoOffset=-1 → "G#"（G+2-1=G#）
  */
 export function calcSoundingKey(
   key: string | undefined,
@@ -63,8 +55,7 @@ export function calcSoundingKey(
   if (total === 0) return key;
   const m = key.match(/^([A-G][#b]?)(.*)/);
   if (!m) return key;
-  const normalized = NOTE_ALIASES[m[1]] ?? m[1];
-  const idx = NOTES.indexOf(normalized);
+  const idx = noteIndex(m[1]);
   if (idx < 0) return key;
   return noteAt(idx + total) + m[2];
 }
@@ -145,8 +136,7 @@ export function getLinePlays(
 
 function transposeNote(note: string, semitones: number): string {
   if (semitones === 0) return note;
-  const normalized = NOTE_ALIASES[note] ?? note;
-  const idx = NOTES.indexOf(normalized);
+  const idx = noteIndex(note);
   if (idx < 0) return note;
   return noteAt(idx + semitones);
 }

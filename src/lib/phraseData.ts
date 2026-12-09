@@ -1,11 +1,18 @@
 // src/lib/phraseData.ts
-// ⚠️ このファイルを丸ごと以下の内容に置き換えること
+
+import {
+  NOTE_SEMITONES,
+  STRING_NAMES,
+  fretOnString,
+  normalizeNote,
+  type BassString,
+} from "./music/theory";
 
 export type PhraseDifficulty = "easy" | "mid";
 export type PhraseCategory = "root" | "walking" | "chord-tone";
 
 export type NoteEvent = {
-  string: 1 | 2 | 3 | 4; // 1=G弦, 2=D弦, 3=A弦, 4=E弦
+  string: BassString; // 1=G弦, 2=D弦, 3=A弦, 4=E弦
   semitoneOffset: number; // ルートからの半音数（0=ルート, 3=♭3rd, 4=3rd, 7=5th...）
   beat: number;           // 16分音符の位置（0始まり、1小節=16）
 };
@@ -26,26 +33,8 @@ export interface PhraseSet {
 
 // ── 音程計算 ──────────────────────────────────────────────
 
-const NOTE_SEMITONES: Record<string, number> = {
-  "C": 0, "C#": 1, "D": 2, "D#": 3, "E": 4, "F": 5,
-  "F#": 6, "G": 7, "G#": 8, "A": 9, "A#": 10, "B": 11,
-};
-
-// C=0基準の各弦開放音
-const OPEN_STRINGS: Record<1 | 2 | 3 | 4, number> = {
-  4: 4,  // E弦
-  3: 9,  // A弦
-  2: 2,  // D弦 (14%12)
-  1: 7,  // G弦 (19%12)
-};
-
-const STRING_NAMES: Record<1 | 2 | 3 | 4, string> = {
-  1: "G", 2: "D", 3: "A", 4: "E",
-};
-
-function noteToFret(stringNum: 1 | 2 | 3 | 4, noteSemitone: number): number {
-  const open = OPEN_STRINGS[stringNum];
-  return ((noteSemitone - open) % 12 + 12) % 12;
+function noteToFret(stringNum: BassString, noteSemitone: number): number {
+  return fretOnString(stringNum, noteSemitone);
 }
 
 /**
@@ -81,13 +70,9 @@ export function generateTab(pattern: NoteEvent[], rootNote: string, beats = 16):
  * コード名からルート音名を取得する
  */
 export function getRootNote(chordName: string): string {
-  const aliases: Record<string, string> = {
-    "Db": "C#", "Eb": "D#", "Fb": "E", "Gb": "F#",
-    "Ab": "G#", "Bb": "A#", "Cb": "B",
-  };
   const match = chordName.match(/^([A-G][b#]?)/);
   if (!match) return "A";
-  return aliases[match[1]] ?? match[1];
+  return normalizeNote(match[1]);
 }
 
 /**

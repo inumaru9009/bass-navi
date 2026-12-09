@@ -2,15 +2,16 @@
 // ⚠️ Write ツールでこのファイルを丸ごと上書きすること（Edit ツール不可）
 
 import type { ChordToken, ChordDetail, BassPosition, NoteRole } from "../types";
-
-const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-const NOTE_ALIASES: Record<string, string> = {
-  "Db": "C#", "Eb": "D#", "Fb": "E", "Gb": "F#", "Ab": "G#", "Bb": "A#", "Cb": "B",
-};
-
-// フラット系・シャープ系の2本のテーブル
-const CHROMATIC_SHARP = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
-const CHROMATIC_FLAT  = ["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+import {
+  CHROMATIC_FLAT,
+  CHROMATIC_SHARP,
+  NOTE_SEMITONES,
+  OPEN_STRINGS,
+  normalizeNote,
+  noteIndex,
+  resolveQualityKey,
+  type BassString,
+} from "./music/theory";
 
 // フラット系ルートの判定（元の表記がフラットのもの + F は Bb を含むためフラット系）
 const FLAT_ROOT_ORIGINALS = new Set(["Db","Eb","Gb","Ab","Bb","F"]);
@@ -19,10 +20,6 @@ const FLAT_ROOT_NORMALIZED = new Set(["A#","D#","G#"]);
 
 function useFlatNotation(originalRoot: string, normalizedRoot: string): boolean {
   return FLAT_ROOT_ORIGINALS.has(originalRoot) || FLAT_ROOT_NORMALIZED.has(normalizedRoot);
-}
-
-function normalizeNote(note: string): string {
-  return NOTE_ALIASES[note] ?? note;
 }
 
 function normalizeChordStr(str: string): string {
@@ -65,20 +62,6 @@ export function extractChords(line: string): ChordToken[] {
     .map((t, i) => ({ ...parseChord(t), position: i }));
 }
 
-// C=0基準の半音数
-const NOTE_SEMITONES: Record<string, number> = {
-  "C": 0, "C#": 1, "D": 2, "D#": 3, "E": 4, "F": 5,
-  "F#": 6, "G": 7, "G#": 8, "A": 9, "A#": 10, "B": 11,
-};
-
-// C=0基準の各弦開放音
-const OPEN_STRINGS: Record<1|2|3|4, number> = {
-  4: 4,  // E弦
-  3: 9,  // A弦
-  2: 2,  // D弦
-  1: 7,  // G弦
-};
-
 const QUALITY_INTERVALS: Record<string, { semitone: number; intervalName: string }[]> = {
   "":     [{ semitone: 0, intervalName: "ルート" }, { semitone: 4, intervalName: "3rd"   }, { semitone: 7,  intervalName: "5th"   }],
   "m":    [{ semitone: 0, intervalName: "ルート" }, { semitone: 3, intervalName: "♭3rd"  }, { semitone: 7,  intervalName: "5th"   }],
@@ -93,21 +76,6 @@ const QUALITY_INTERVALS: Record<string, { semitone: number; intervalName: string
   "sus2": [{ semitone: 0, intervalName: "ルート" }, { semitone: 2, intervalName: "2nd"   }, { semitone: 7,  intervalName: "5th"   }],
 };
 
-function resolveQualityKey(quality: string): string {
-  if (!quality) return "";
-  if (quality.includes("m7b5")) return "m7b5";
-  if (quality.includes("dim7")) return "dim7";
-  if (quality.includes("dim"))  return "dim";
-  if (quality.includes("aug"))  return "aug";
-  if (quality.includes("maj7") || quality.includes("M7")) return "maj7";
-  if (quality.includes("m7"))   return "m7";
-  if (quality.includes("m"))    return "m";
-  if (quality.includes("7"))    return "7";
-  if (quality.includes("sus4")) return "sus4";
-  if (quality.includes("sus2")) return "sus2";
-  return "";
-}
-
 function buildAllPositions(root: string, quality: string): BassPosition[] {
   const rootSemitone = NOTE_SEMITONES[root];
   if (rootSemitone === undefined) return [];
@@ -121,7 +89,7 @@ function buildAllPositions(root: string, quality: string): BassPosition[] {
 
   const priority = ["ルート", "5th", "♭3rd", "3rd", "♭7th", "maj7th", "4th", "♭5th", "6th", "♭6th", "2nd"];
   const WINDOW = 5;
-  const strings: Array<1|2|3|4> = [4, 3, 2, 1];
+  const strings: BassString[] = [4, 3, 2, 1];
   const positions: BassPosition[] = [];
   let rootUsedCount = 0;
 
@@ -198,8 +166,8 @@ const INTERVAL_ROLES: Record<number, { name: string; role: string }> = {
   14: { name: "9th",    role: "広がりを加える音" },
 };
 
-function getSafeNotes(root: string, quality: string, noteArr: string[]): string[] {
-  const rootIdx = NOTES.indexOf(root);
+function getSafeNotes(root: string, quality: string, noteArr: readonly string[]): string[] {
+  const rootIdx = noteIndex(root);
   if (rootIdx === -1) return [root];
   const intervals = CHORD_TONES[quality] ?? CHORD_TONES[""] ?? [0, 4, 7];
   return intervals.map(i => noteArr[(rootIdx + i) % 12]);
@@ -207,8 +175,8 @@ function getSafeNotes(root: string, quality: string, noteArr: string[]): string[
 
 export function getChordDetail(token: ChordToken): ChordDetail {
   // root が正規化されていない場合（例: "Bb" のまま）に対応
-  const normalizedTokenRoot = NOTE_ALIASES[token.root] ?? token.root;
-  const normalizedBass = token.bass ? (NOTE_ALIASES[token.bass] ?? token.bass) : undefined;
+  const normalizedTokenRoot = normalizeNote(token.root);
+  const normalizedBass = token.bass ? normalizeNote(token.bass) : undefined;
   const root = normalizedBass ?? normalizedTokenRoot;
 
   // 元の表記のルートを取り出してフラット系か判定
@@ -218,7 +186,7 @@ export function getChordDetail(token: ChordToken): ChordDetail {
   const safeNotes = getSafeNotes(normalizedTokenRoot, token.quality, noteArr);
   const positions = buildAllPositions(root, token.quality);
 
-  const rootIdx = NOTES.indexOf(normalizedTokenRoot);
+  const rootIdx = noteIndex(normalizedTokenRoot);
   const intervals = CHORD_TONES[token.quality] ?? CHORD_TONES[""] ?? [0, 4, 7];
   const noteRoles: NoteRole[] = rootIdx === -1 ? [] : intervals.map(i => ({
     note: noteArr[(rootIdx + i) % 12],

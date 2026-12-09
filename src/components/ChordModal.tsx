@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { ChordDetail, BassPosition, NoteRole } from "../types";
 import { getDegreeFunction } from "../lib/degreeAnalyzer";
 import PhraseScreen from "./PhraseScreen";
+import { STRING_NAMES } from "../lib/music/theory";
 
 const INTERVAL_SHORT: Record<string, string> = {
   "ルート": "R",
@@ -27,10 +28,6 @@ type Props = {
   onClose: () => void;
 };
 
-// 弦番号 → ラベル（1=G弦, 2=D弦, 3=A弦, 4=E弦）
-const STRING_NAMES: Record<number, string> = {
-  1: "G", 2: "D", 3: "A", 4: "E",
-};
 
 // ── PositionDiagram (SVG版) ──────────────────────────────
 

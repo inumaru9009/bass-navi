@@ -1,11 +1,8 @@
 // src/lib/keyData.ts
 
-const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+import { NOTES as NOTE_LIST, normalizeNote } from "./music/theory";
 
-const NOTE_ALIASES: Record<string, string> = {
-  "Db": "C#", "Eb": "D#", "Fb": "E", "Gb": "F#",
-  "Ab": "G#", "Bb": "A#", "Cb": "B",
-};
+const NOTES: readonly string[] = NOTE_LIST;
 
 // メジャースケール音程
 const MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11];
@@ -235,7 +232,7 @@ export type KeyInfo = {
 export function getKeyInfo(rawKey: string): KeyInfo {
   const isMinor = rawKey.endsWith("m");
   const root = isMinor ? rawKey.slice(0, -1) : rawKey;
-  const normalizedRoot = NOTE_ALIASES[root] ?? root;
+  const normalizedRoot = normalizeNote(root);
   const rootIdx = NOTES.indexOf(normalizedRoot);
 
   const scale = isMinor ? MINOR_SCALE : MAJOR_SCALE;
