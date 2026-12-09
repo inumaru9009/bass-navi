@@ -5103,6 +5103,7 @@ exports[`scoreParser > buildSong 1`] = `
 {
   "artist": "テスト",
   "capo": 0,
+  "id": "song-b45bd209",
   "key": "C",
   "rawText": "C G Am F
 あいうえお

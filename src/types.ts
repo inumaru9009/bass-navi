@@ -46,6 +46,8 @@ export type Section = {
 };
 
 export type Song = {
+  /** 曲ID（lib/song/identity.ts の makeSongId で生成） */
+  id: string;
   title: string;
   artist?: string;
   key?: string;

@@ -2,6 +2,7 @@
 
 import type { Song, Section, Line, GeminiAnalysisResult } from "../types";
 import { extractChords, isChordLine } from "./chordParser";
+import { makeSongId } from "./song/identity";
 
 // 生テキストを行配列に変換
 export function splitLines(rawText: string): string[] {
@@ -67,6 +68,7 @@ export function buildSong(
   });
 
   return {
+    id: makeSongId(geminiResult.title, geminiResult.artist, rawText),
     title: geminiResult.title,
     artist: geminiResult.artist,
     key: geminiResult.key,
