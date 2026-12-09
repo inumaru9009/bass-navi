@@ -1,0 +1,5267 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`bassPlayUtils > getLinePlays 1`] = `
+[
+  {
+    "afterIndex": 0,
+    "play": {
+      "advice": "C→GをB・A#で繋ごう",
+      "chordName": "C",
+      "label": "経過音",
+      "nextChordName": "G",
+      "noteExamples": [
+        "B",
+        "A#",
+      ],
+      "type": "passing",
+    },
+  },
+  {
+    "afterIndex": 1,
+    "play": {
+      "advice": "G#からAへ半音アプローチ",
+      "chordName": "G",
+      "label": "♩",
+      "nextChordName": "Am",
+      "noteExamples": [
+        "G#",
+      ],
+      "type": "approach",
+    },
+  },
+  {
+    "afterIndex": 2,
+    "play": {
+      "advice": "A→FをG#・Gで繋ごう",
+      "chordName": "Am",
+      "label": "経過音",
+      "nextChordName": "F",
+      "noteExamples": [
+        "G#",
+        "G",
+      ],
+      "type": "passing",
+    },
+  },
+  {
+    "afterIndex": 3,
+    "play": {
+      "advice": "F→CをE・D#で繋ごう",
+      "chordName": "F",
+      "label": "経過音",
+      "nextChordName": "C",
+      "noteExamples": [
+        "E",
+        "D#",
+      ],
+      "type": "passing",
+    },
+  },
+  {
+    "afterIndex": 4,
+    "play": {
+      "advice": "Cのオクターブ跳躍でアクセントを",
+      "chordName": "C",
+      "label": "8ve",
+      "nextChordName": "C",
+      "noteExamples": [
+        "C",
+      ],
+      "type": "octave",
+    },
+  },
+  {
+    "afterIndex": 5,
+    "play": {
+      "advice": "C→EをC#・Dで繋ごう",
+      "chordName": "C",
+      "label": "経過音",
+      "nextChordName": "Em",
+      "noteExamples": [
+        "C#",
+        "D",
+      ],
+      "type": "passing",
+    },
+  },
+  {
+    "afterIndex": 6,
+    "play": {
+      "advice": "E→A#をF・F#で繋ごう",
+      "chordName": "Em",
+      "label": "経過音",
+      "nextChordName": "Bb",
+      "noteExamples": [
+        "F",
+        "F#",
+      ],
+      "type": "passing",
+    },
+  },
+]
+`;
+
+exports[`bassPlayUtils > transposeToken 1`] = `
+[
+  [
+    "A",
+    "F#m7",
+    "A/C#",
+    "G",
+    "D#m7b5",
+    "C/E",
+  ],
+  [
+    "B",
+    "G#m7",
+    "B/D#",
+    "A",
+    "Fm7b5",
+    "D/F#",
+  ],
+  [
+    "C",
+    "Am7",
+    "C/E",
+    "Bb",
+    "F#m7b5",
+    "Eb/G",
+  ],
+  [
+    "D",
+    "Bm7",
+    "D/F#",
+    "C",
+    "G#m7b5",
+    "F/A",
+  ],
+  [
+    "F",
+    "Dm7",
+    "F/A",
+    "D#",
+    "Bm7b5",
+    "G#/C",
+  ],
+  [
+    "B",
+    "G#m7",
+    "B/D#",
+    "A",
+    "Fm7b5",
+    "D/F#",
+  ],
+]
+`;
+
+exports[`chordParser > getChordDetail（構成音・指板ポジション・アドバイス） 1`] = `
+{
+  "Ab": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Ab",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "Ab",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "C",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "Eb",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 4,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 1,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 5,
+        "intervalName": "3rd",
+        "string": 1,
+      },
+    ],
+    "root": "G#",
+    "safeNotes": [
+      "Ab",
+      "C",
+      "Eb",
+    ],
+  },
+  "Am": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Am",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "A",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "C",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "E",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 0,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 2,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 5,
+        "intervalName": "♭3rd",
+        "string": 1,
+      },
+    ],
+    "root": "A",
+    "safeNotes": [
+      "A",
+      "C",
+      "E",
+    ],
+  },
+  "Am/G": {
+    "advice": "ベース音はGを弾く",
+    "bass": "G",
+    "name": "Am/G",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "A",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "C",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "E",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 3,
+        "intervalName": "♭3rd",
+        "string": 1,
+      },
+    ],
+    "root": "A",
+    "safeNotes": [
+      "A",
+      "C",
+      "E",
+    ],
+  },
+  "Am7": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Am7",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "A",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "C",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "E",
+        "role": "安定感を加える音",
+      },
+      {
+        "intervalName": "♭7th",
+        "note": "G",
+        "role": "ブルージーな響きを加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 0,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 2,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 5,
+        "intervalName": "♭3rd",
+        "string": 1,
+      },
+    ],
+    "root": "A",
+    "safeNotes": [
+      "A",
+      "C",
+      "E",
+      "G",
+    ],
+  },
+  "B": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "B",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "B",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "D#",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "F#",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 2,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 4,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 8,
+        "intervalName": "3rd",
+        "string": 1,
+      },
+    ],
+    "root": "B",
+    "safeNotes": [
+      "B",
+      "D#",
+      "F#",
+    ],
+  },
+  "Bb": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Bb",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "Bb",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "D",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "F",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 1,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 3,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 7,
+        "intervalName": "3rd",
+        "string": 1,
+      },
+    ],
+    "root": "A#",
+    "safeNotes": [
+      "Bb",
+      "D",
+      "F",
+    ],
+  },
+  "Bb/D": {
+    "advice": "ベース音はDを弾く",
+    "bass": "D",
+    "name": "Bb/D",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "Bb",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "D",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "F",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 5,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 4,
+        "intervalName": "3rd",
+        "string": 2,
+      },
+      {
+        "fret": 2,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "A#",
+    "safeNotes": [
+      "Bb",
+      "D",
+      "F",
+    ],
+  },
+  "Bbmaj7": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Bbmaj7",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "Bb",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "D",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "F",
+        "role": "安定感を加える音",
+      },
+      {
+        "intervalName": "maj7th",
+        "note": "A",
+        "role": "オシャレさ・浮遊感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 1,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 3,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 7,
+        "intervalName": "3rd",
+        "string": 1,
+      },
+    ],
+    "root": "A#",
+    "safeNotes": [
+      "Bb",
+      "D",
+      "F",
+      "A",
+    ],
+  },
+  "Bm7-5": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Bm7-5",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "B",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "D#",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "F#",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 2,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 4,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 7,
+        "intervalName": "♭3rd",
+        "string": 1,
+      },
+    ],
+    "root": "B",
+    "safeNotes": [
+      "B",
+      "D#",
+      "F#",
+    ],
+  },
+  "C": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "C",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "E",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "G",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 5,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "E",
+      "G",
+    ],
+  },
+  "C#m": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "C#m",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C#",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "E",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "G#",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 4,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 6,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 1,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "C#",
+    "safeNotes": [
+      "C#",
+      "E",
+      "G#",
+    ],
+  },
+  "C/E": {
+    "advice": "ベース音はEを弾く",
+    "bass": "E",
+    "name": "C/E",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "E",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "G",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 0,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 6,
+        "intervalName": "3rd",
+        "string": 2,
+      },
+      {
+        "fret": 4,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "E",
+      "G",
+    ],
+  },
+  "C/G": {
+    "advice": "ベース音はGを弾く",
+    "bass": "G",
+    "name": "C/G",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "E",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "G",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 4,
+        "intervalName": "3rd",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "E",
+      "G",
+    ],
+  },
+  "C6": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "C6",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "E",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "G",
+        "role": "安定感を加える音",
+      },
+      {
+        "intervalName": "6th",
+        "note": "A",
+        "role": "明るい余韻を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 5,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "E",
+      "G",
+      "A",
+    ],
+  },
+  "C7": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "C7",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "E",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "G",
+        "role": "安定感を加える音",
+      },
+      {
+        "intervalName": "♭7th",
+        "note": "A#",
+        "role": "ブルージーな響きを加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 5,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "E",
+      "G",
+      "A#",
+    ],
+  },
+  "C9": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "C9",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "E",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "G",
+        "role": "安定感を加える音",
+      },
+      {
+        "intervalName": "♭7th",
+        "note": "A#",
+        "role": "ブルージーな響きを加える音",
+      },
+      {
+        "intervalName": "9th",
+        "note": "D",
+        "role": "広がりを加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 5,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "E",
+      "G",
+      "A#",
+      "D",
+    ],
+  },
+  "CM7": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "CM7",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "E",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "G",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 5,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "E",
+      "G",
+    ],
+  },
+  "Cadd9": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Cadd9",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "E",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "G",
+        "role": "安定感を加える音",
+      },
+      {
+        "intervalName": "9th",
+        "note": "D",
+        "role": "広がりを加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 5,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "E",
+      "G",
+      "D",
+    ],
+  },
+  "Caug": {
+    "advice": "不安定。ルートを短く",
+    "bass": undefined,
+    "name": "Caug",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "E",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "♭6th",
+        "note": "G#",
+        "role": "哀愁を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 6,
+        "intervalName": "♭6th",
+        "string": 2,
+      },
+      {
+        "fret": 9,
+        "intervalName": "3rd",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "E",
+      "G#",
+    ],
+  },
+  "Cb": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Cb",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "B",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "D#",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "F#",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 2,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 4,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 8,
+        "intervalName": "3rd",
+        "string": 1,
+      },
+    ],
+    "root": "B",
+    "safeNotes": [
+      "B",
+      "D#",
+      "F#",
+    ],
+  },
+  "Cdim": {
+    "advice": "不安定。ルートを短く",
+    "bass": undefined,
+    "name": "Cdim",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "D#",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "♭5th",
+        "note": "F#",
+        "role": "不安定・緊張感のある音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 13,
+        "intervalName": "♭3rd",
+        "string": 2,
+      },
+      {
+        "fret": 8,
+        "intervalName": "♭3rd",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "D#",
+      "F#",
+    ],
+  },
+  "Cdim7": {
+    "advice": "不安定。ルートを短く",
+    "bass": undefined,
+    "name": "Cdim7",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "D#",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "♭5th",
+        "note": "F#",
+        "role": "不安定・緊張感のある音",
+      },
+      {
+        "intervalName": "6th",
+        "note": "A",
+        "role": "明るい余韻を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 7,
+        "intervalName": "6th",
+        "string": 2,
+      },
+      {
+        "fret": 8,
+        "intervalName": "♭3rd",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "D#",
+      "F#",
+      "A",
+    ],
+  },
+  "Cm": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Cm",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "D#",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "G",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 5,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "D#",
+      "G",
+    ],
+  },
+  "Cm7": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Cm7",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "D#",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "G",
+        "role": "安定感を加える音",
+      },
+      {
+        "intervalName": "♭7th",
+        "note": "A#",
+        "role": "ブルージーな響きを加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 5,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "D#",
+      "G",
+      "A#",
+    ],
+  },
+  "Cm7b5": {
+    "advice": "ルートを短く、次へ",
+    "bass": undefined,
+    "name": "Cm7b5",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "D#",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "♭5th",
+        "note": "F#",
+        "role": "不安定・緊張感のある音",
+      },
+      {
+        "intervalName": "♭7th",
+        "note": "A#",
+        "role": "ブルージーな響きを加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 8,
+        "intervalName": "♭7th",
+        "string": 2,
+      },
+      {
+        "fret": 8,
+        "intervalName": "♭3rd",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "D#",
+      "F#",
+      "A#",
+    ],
+  },
+  "Cmaj7": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Cmaj7",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "E",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "G",
+        "role": "安定感を加える音",
+      },
+      {
+        "intervalName": "maj7th",
+        "note": "B",
+        "role": "オシャレさ・浮遊感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 5,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "E",
+      "G",
+      "B",
+    ],
+  },
+  "Csus2": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Csus2",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "2nd",
+        "note": "D",
+        "role": "浮遊感を加える音",
+      },
+      {
+        "intervalName": "5th",
+        "note": "G",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 5,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "D",
+      "G",
+    ],
+  },
+  "Csus4": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Csus4",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "C",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "4th",
+        "note": "F",
+        "role": "落ち着きを加える音",
+      },
+      {
+        "intervalName": "5th",
+        "note": "G",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 5,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "C",
+    "safeNotes": [
+      "C",
+      "F",
+      "G",
+    ],
+  },
+  "D": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "D",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "D",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "F#",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "A",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 5,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 4,
+        "intervalName": "3rd",
+        "string": 2,
+      },
+      {
+        "fret": 2,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "D",
+    "safeNotes": [
+      "D",
+      "F#",
+      "A",
+    ],
+  },
+  "D/F#": {
+    "advice": "ベース音はF#を弾く",
+    "bass": "F#",
+    "name": "D/F#",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "D",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "F#",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "A",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 2,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 8,
+        "intervalName": "3rd",
+        "string": 2,
+      },
+      {
+        "fret": 6,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "D",
+    "safeNotes": [
+      "D",
+      "F#",
+      "A",
+    ],
+  },
+  "Db": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Db",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "Db",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "F",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "Ab",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 4,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 6,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 1,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "C#",
+    "safeNotes": [
+      "Db",
+      "F",
+      "Ab",
+    ],
+  },
+  "Dm7": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Dm7",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "D",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "F",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "A",
+        "role": "安定感を加える音",
+      },
+      {
+        "intervalName": "♭7th",
+        "note": "C",
+        "role": "ブルージーな響きを加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 5,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 3,
+        "intervalName": "♭3rd",
+        "string": 2,
+      },
+      {
+        "fret": 2,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "D",
+    "safeNotes": [
+      "D",
+      "F",
+      "A",
+      "C",
+    ],
+  },
+  "Eb": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Eb",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "Eb",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "G",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "Bb",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 6,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 5,
+        "intervalName": "3rd",
+        "string": 2,
+      },
+      {
+        "fret": 3,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "D#",
+    "safeNotes": [
+      "Eb",
+      "G",
+      "Bb",
+    ],
+  },
+  "Em": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Em",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "E",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "G",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "B",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 0,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 5,
+        "intervalName": "♭3rd",
+        "string": 2,
+      },
+      {
+        "fret": 4,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "E",
+    "safeNotes": [
+      "E",
+      "G",
+      "B",
+    ],
+  },
+  "Em7": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Em7",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "E",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "G",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "B",
+        "role": "安定感を加える音",
+      },
+      {
+        "intervalName": "♭7th",
+        "note": "D",
+        "role": "ブルージーな響きを加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 0,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 5,
+        "intervalName": "♭3rd",
+        "string": 2,
+      },
+      {
+        "fret": 4,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "E",
+    "safeNotes": [
+      "E",
+      "G",
+      "B",
+      "D",
+    ],
+  },
+  "E♭": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "E♭",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "Eb",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "G",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "Bb",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 6,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 5,
+        "intervalName": "3rd",
+        "string": 2,
+      },
+      {
+        "fret": 3,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "D#",
+    "safeNotes": [
+      "Eb",
+      "G",
+      "Bb",
+    ],
+  },
+  "F": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "F",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "F",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "A",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "C",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 1,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 7,
+        "intervalName": "3rd",
+        "string": 2,
+      },
+      {
+        "fret": 5,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "F",
+    "safeNotes": [
+      "F",
+      "A",
+      "C",
+    ],
+  },
+  "F#m": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "F#m",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "F#",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "A",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "C#",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 2,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 7,
+        "intervalName": "♭3rd",
+        "string": 2,
+      },
+      {
+        "fret": 6,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "F#",
+    "safeNotes": [
+      "F#",
+      "A",
+      "C#",
+    ],
+  },
+  "F#m7b5": {
+    "advice": "ルートを短く、次へ",
+    "bass": undefined,
+    "name": "F#m7b5",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "F#",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "A",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "♭5th",
+        "note": "C",
+        "role": "不安定・緊張感のある音",
+      },
+      {
+        "intervalName": "♭7th",
+        "note": "E",
+        "role": "ブルージーな響きを加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 2,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 7,
+        "intervalName": "♭3rd",
+        "string": 2,
+      },
+      {
+        "fret": 9,
+        "intervalName": "♭7th",
+        "string": 1,
+      },
+    ],
+    "root": "F#",
+    "safeNotes": [
+      "F#",
+      "A",
+      "C",
+      "E",
+    ],
+  },
+  "Fb": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Fb",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "E",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "G#",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "B",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 0,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 6,
+        "intervalName": "3rd",
+        "string": 2,
+      },
+      {
+        "fret": 4,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "E",
+    "safeNotes": [
+      "E",
+      "G#",
+      "B",
+    ],
+  },
+  "Fmaj7": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Fmaj7",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "F",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "A",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "C",
+        "role": "安定感を加える音",
+      },
+      {
+        "intervalName": "maj7th",
+        "note": "E",
+        "role": "オシャレさ・浮遊感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 1,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 7,
+        "intervalName": "3rd",
+        "string": 2,
+      },
+      {
+        "fret": 5,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "F",
+    "safeNotes": [
+      "F",
+      "A",
+      "C",
+      "E",
+    ],
+  },
+  "F♯m": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "F♯m",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "Gb",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "A",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "Db",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 2,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 7,
+        "intervalName": "♭3rd",
+        "string": 2,
+      },
+      {
+        "fret": 6,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "F#",
+    "safeNotes": [
+      "Gb",
+      "A",
+      "Db",
+    ],
+  },
+  "G": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "G",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "G",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "B",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "D",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 4,
+        "intervalName": "3rd",
+        "string": 1,
+      },
+    ],
+    "root": "G",
+    "safeNotes": [
+      "G",
+      "B",
+      "D",
+    ],
+  },
+  "G#m": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "G#m",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "Ab",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "♭3rd",
+        "note": "B",
+        "role": "暗さを決める音（マイナーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "Eb",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 4,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 1,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 4,
+        "intervalName": "♭3rd",
+        "string": 1,
+      },
+    ],
+    "root": "G#",
+    "safeNotes": [
+      "Ab",
+      "B",
+      "Eb",
+    ],
+  },
+  "G/B": {
+    "advice": "ベース音はBを弾く",
+    "bass": "B",
+    "name": "G/B",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "G",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "B",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "D",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 2,
+        "intervalName": "ルート",
+        "string": 3,
+      },
+      {
+        "fret": 4,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 8,
+        "intervalName": "3rd",
+        "string": 1,
+      },
+    ],
+    "root": "G",
+    "safeNotes": [
+      "G",
+      "B",
+      "D",
+    ],
+  },
+  "G7": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "G7",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "G",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "B",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "D",
+        "role": "安定感を加える音",
+      },
+      {
+        "intervalName": "♭7th",
+        "note": "F",
+        "role": "ブルージーな響きを加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 3,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 0,
+        "intervalName": "5th",
+        "string": 2,
+      },
+      {
+        "fret": 4,
+        "intervalName": "3rd",
+        "string": 1,
+      },
+    ],
+    "root": "G",
+    "safeNotes": [
+      "G",
+      "B",
+      "D",
+      "F",
+    ],
+  },
+  "Gb": {
+    "advice": "ルート中心でOK",
+    "bass": undefined,
+    "name": "Gb",
+    "noteRoles": [
+      {
+        "intervalName": "ルート",
+        "note": "Gb",
+        "role": "土台。必ず弾く",
+      },
+      {
+        "intervalName": "3rd",
+        "note": "Bb",
+        "role": "明るさを決める音（メジャーの色）",
+      },
+      {
+        "intervalName": "5th",
+        "note": "Db",
+        "role": "安定感を加える音",
+      },
+    ],
+    "positions": [
+      {
+        "fret": 2,
+        "intervalName": "ルート",
+        "string": 4,
+      },
+      {
+        "fret": 8,
+        "intervalName": "3rd",
+        "string": 2,
+      },
+      {
+        "fret": 6,
+        "intervalName": "5th",
+        "string": 1,
+      },
+    ],
+    "root": "F#",
+    "safeNotes": [
+      "Gb",
+      "Bb",
+      "Db",
+    ],
+  },
+}
+`;
+
+exports[`chordParser > isChordLine / extractChords 1`] = `
+[
+  {
+    "chords": [
+      {
+        "bass": undefined,
+        "name": "C",
+        "position": 0,
+        "quality": "",
+        "root": "C",
+      },
+      {
+        "bass": undefined,
+        "name": "G",
+        "position": 1,
+        "quality": "",
+        "root": "G",
+      },
+      {
+        "bass": undefined,
+        "name": "Am",
+        "position": 2,
+        "quality": "m",
+        "root": "A",
+      },
+      {
+        "bass": undefined,
+        "name": "F",
+        "position": 3,
+        "quality": "",
+        "root": "F",
+      },
+    ],
+    "isChord": true,
+    "l": "C G Am F",
+  },
+  {
+    "chords": [
+      {
+        "bass": "E",
+        "name": "C/E",
+        "position": 0,
+        "quality": "",
+        "root": "C",
+      },
+      {
+        "bass": undefined,
+        "name": "F",
+        "position": 1,
+        "quality": "",
+        "root": "F",
+      },
+      {
+        "bass": undefined,
+        "name": "G7",
+        "position": 2,
+        "quality": "7",
+        "root": "G",
+      },
+      {
+        "bass": undefined,
+        "name": "C",
+        "position": 3,
+        "quality": "",
+        "root": "C",
+      },
+    ],
+    "isChord": true,
+    "l": "C/E F G7 C",
+  },
+  {
+    "chords": [],
+    "isChord": false,
+    "l": "君の声が聞こえる",
+  },
+  {
+    "chords": [
+      {
+        "bass": undefined,
+        "name": "Am7",
+        "position": 0,
+        "quality": "m7",
+        "root": "A",
+      },
+      {
+        "bass": undefined,
+        "name": "D7",
+        "position": 1,
+        "quality": "7",
+        "root": "D",
+      },
+      {
+        "bass": undefined,
+        "name": "Gmaj7",
+        "position": 2,
+        "quality": "maj7",
+        "root": "G",
+      },
+    ],
+    "isChord": true,
+    "l": "Am7  D7  Gmaj7",
+  },
+  {
+    "chords": [],
+    "isChord": false,
+    "l": "hello world",
+  },
+  {
+    "chords": [
+      {
+        "bass": undefined,
+        "name": "C",
+        "position": 0,
+        "quality": "",
+        "root": "C",
+      },
+    ],
+    "isChord": true,
+    "l": "N.C. C",
+  },
+  {
+    "chords": [],
+    "isChord": false,
+    "l": "",
+  },
+  {
+    "chords": [
+      {
+        "bass": undefined,
+        "name": "E7",
+        "position": 0,
+        "quality": "7",
+        "root": "E",
+      },
+      {
+        "bass": undefined,
+        "name": "Am",
+        "position": 1,
+        "quality": "m",
+        "root": "A",
+      },
+    ],
+    "isChord": true,
+    "l": "Bm7-5 E7 Am",
+  },
+  {
+    "chords": [
+      {
+        "bass": undefined,
+        "name": "C#m7",
+        "position": 0,
+        "quality": "m7",
+        "root": "C#",
+      },
+      {
+        "bass": undefined,
+        "name": "F#",
+        "position": 1,
+        "quality": "",
+        "root": "F#",
+      },
+    ],
+    "isChord": true,
+    "l": "C♯m7 F♯",
+  },
+]
+`;
+
+exports[`chordParser > parseChord 1`] = `
+{
+  "Ab": {
+    "bass": undefined,
+    "name": "Ab",
+    "position": 0,
+    "quality": "",
+    "root": "G#",
+  },
+  "Am": {
+    "bass": undefined,
+    "name": "Am",
+    "position": 0,
+    "quality": "m",
+    "root": "A",
+  },
+  "Am/G": {
+    "bass": "G",
+    "name": "Am/G",
+    "position": 0,
+    "quality": "m",
+    "root": "A",
+  },
+  "Am7": {
+    "bass": undefined,
+    "name": "Am7",
+    "position": 0,
+    "quality": "m7",
+    "root": "A",
+  },
+  "B": {
+    "bass": undefined,
+    "name": "B",
+    "position": 0,
+    "quality": "",
+    "root": "B",
+  },
+  "Bb": {
+    "bass": undefined,
+    "name": "Bb",
+    "position": 0,
+    "quality": "",
+    "root": "A#",
+  },
+  "Bb/D": {
+    "bass": "D",
+    "name": "Bb/D",
+    "position": 0,
+    "quality": "",
+    "root": "A#",
+  },
+  "Bbmaj7": {
+    "bass": undefined,
+    "name": "Bbmaj7",
+    "position": 0,
+    "quality": "maj7",
+    "root": "A#",
+  },
+  "Bm7-5": {
+    "bass": undefined,
+    "name": "Bm7-5",
+    "position": 0,
+    "quality": "m7-5",
+    "root": "B",
+  },
+  "C": {
+    "bass": undefined,
+    "name": "C",
+    "position": 0,
+    "quality": "",
+    "root": "C",
+  },
+  "C#m": {
+    "bass": undefined,
+    "name": "C#m",
+    "position": 0,
+    "quality": "m",
+    "root": "C#",
+  },
+  "C/E": {
+    "bass": "E",
+    "name": "C/E",
+    "position": 0,
+    "quality": "",
+    "root": "C",
+  },
+  "C/G": {
+    "bass": "G",
+    "name": "C/G",
+    "position": 0,
+    "quality": "",
+    "root": "C",
+  },
+  "C6": {
+    "bass": undefined,
+    "name": "C6",
+    "position": 0,
+    "quality": "6",
+    "root": "C",
+  },
+  "C7": {
+    "bass": undefined,
+    "name": "C7",
+    "position": 0,
+    "quality": "7",
+    "root": "C",
+  },
+  "C9": {
+    "bass": undefined,
+    "name": "C9",
+    "position": 0,
+    "quality": "9",
+    "root": "C",
+  },
+  "CM7": {
+    "bass": undefined,
+    "name": "CM7",
+    "position": 0,
+    "quality": "M7",
+    "root": "C",
+  },
+  "Cadd9": {
+    "bass": undefined,
+    "name": "Cadd9",
+    "position": 0,
+    "quality": "add9",
+    "root": "C",
+  },
+  "Caug": {
+    "bass": undefined,
+    "name": "Caug",
+    "position": 0,
+    "quality": "aug",
+    "root": "C",
+  },
+  "Cb": {
+    "bass": undefined,
+    "name": "Cb",
+    "position": 0,
+    "quality": "",
+    "root": "B",
+  },
+  "Cdim": {
+    "bass": undefined,
+    "name": "Cdim",
+    "position": 0,
+    "quality": "dim",
+    "root": "C",
+  },
+  "Cdim7": {
+    "bass": undefined,
+    "name": "Cdim7",
+    "position": 0,
+    "quality": "dim7",
+    "root": "C",
+  },
+  "Cm": {
+    "bass": undefined,
+    "name": "Cm",
+    "position": 0,
+    "quality": "m",
+    "root": "C",
+  },
+  "Cm7": {
+    "bass": undefined,
+    "name": "Cm7",
+    "position": 0,
+    "quality": "m7",
+    "root": "C",
+  },
+  "Cm7b5": {
+    "bass": undefined,
+    "name": "Cm7b5",
+    "position": 0,
+    "quality": "m7b5",
+    "root": "C",
+  },
+  "Cmaj7": {
+    "bass": undefined,
+    "name": "Cmaj7",
+    "position": 0,
+    "quality": "maj7",
+    "root": "C",
+  },
+  "Csus2": {
+    "bass": undefined,
+    "name": "Csus2",
+    "position": 0,
+    "quality": "sus2",
+    "root": "C",
+  },
+  "Csus4": {
+    "bass": undefined,
+    "name": "Csus4",
+    "position": 0,
+    "quality": "sus4",
+    "root": "C",
+  },
+  "D": {
+    "bass": undefined,
+    "name": "D",
+    "position": 0,
+    "quality": "",
+    "root": "D",
+  },
+  "D/F#": {
+    "bass": "F#",
+    "name": "D/F#",
+    "position": 0,
+    "quality": "",
+    "root": "D",
+  },
+  "Db": {
+    "bass": undefined,
+    "name": "Db",
+    "position": 0,
+    "quality": "",
+    "root": "C#",
+  },
+  "Dm7": {
+    "bass": undefined,
+    "name": "Dm7",
+    "position": 0,
+    "quality": "m7",
+    "root": "D",
+  },
+  "Eb": {
+    "bass": undefined,
+    "name": "Eb",
+    "position": 0,
+    "quality": "",
+    "root": "D#",
+  },
+  "Em": {
+    "bass": undefined,
+    "name": "Em",
+    "position": 0,
+    "quality": "m",
+    "root": "E",
+  },
+  "Em7": {
+    "bass": undefined,
+    "name": "Em7",
+    "position": 0,
+    "quality": "m7",
+    "root": "E",
+  },
+  "E♭": {
+    "bass": undefined,
+    "name": "E♭",
+    "position": 0,
+    "quality": "",
+    "root": "D#",
+  },
+  "F": {
+    "bass": undefined,
+    "name": "F",
+    "position": 0,
+    "quality": "",
+    "root": "F",
+  },
+  "F#m": {
+    "bass": undefined,
+    "name": "F#m",
+    "position": 0,
+    "quality": "m",
+    "root": "F#",
+  },
+  "F#m7b5": {
+    "bass": undefined,
+    "name": "F#m7b5",
+    "position": 0,
+    "quality": "m7b5",
+    "root": "F#",
+  },
+  "Fb": {
+    "bass": undefined,
+    "name": "Fb",
+    "position": 0,
+    "quality": "",
+    "root": "E",
+  },
+  "Fmaj7": {
+    "bass": undefined,
+    "name": "Fmaj7",
+    "position": 0,
+    "quality": "maj7",
+    "root": "F",
+  },
+  "F♯m": {
+    "bass": undefined,
+    "name": "F♯m",
+    "position": 0,
+    "quality": "m",
+    "root": "F#",
+  },
+  "G": {
+    "bass": undefined,
+    "name": "G",
+    "position": 0,
+    "quality": "",
+    "root": "G",
+  },
+  "G#m": {
+    "bass": undefined,
+    "name": "G#m",
+    "position": 0,
+    "quality": "m",
+    "root": "G#",
+  },
+  "G/B": {
+    "bass": "B",
+    "name": "G/B",
+    "position": 0,
+    "quality": "",
+    "root": "G",
+  },
+  "G7": {
+    "bass": undefined,
+    "name": "G7",
+    "position": 0,
+    "quality": "7",
+    "root": "G",
+  },
+  "Gb": {
+    "bass": undefined,
+    "name": "Gb",
+    "position": 0,
+    "quality": "",
+    "root": "F#",
+  },
+}
+`;
+
+exports[`degreeAnalyzer > getDegreeLabel / getDegreeFunction 1`] = `
+{
+  "A": {
+    "Ab": ":",
+    "Am": ":",
+    "Am/G": ":",
+    "Am7": ":",
+    "B": ":",
+    "Bb": ":",
+    "Bb/D": ":",
+    "Bbmaj7": ":",
+    "Bm7-5": "IIm:subdominant",
+    "C": ":",
+    "C#m": "IIIm:tonic",
+    "C/E": ":",
+    "C/G": ":",
+    "C6": ":",
+    "C7": ":",
+    "C9": ":",
+    "CM7": ":",
+    "Cadd9": ":",
+    "Caug": ":",
+    "Cb": ":",
+    "Cdim": ":",
+    "Cdim7": ":",
+    "Cm": ":",
+    "Cm7": ":",
+    "Cm7b5": ":",
+    "Cmaj7": ":",
+    "Csus2": ":",
+    "Csus4": ":",
+    "D": "IV:subdominant",
+    "D/F#": "IV:subdominant",
+    "Db": ":",
+    "Dm7": ":",
+    "Eb": ":",
+    "Em": ":",
+    "Em7": ":",
+    "E♭": "V:dominant",
+    "F": ":",
+    "F#m": "VIm:tonic",
+    "F#m7b5": ":",
+    "Fb": "V:dominant",
+    "Fmaj7": ":",
+    "F♯m": ":",
+    "G": ":",
+    "G#m": ":",
+    "G/B": ":",
+    "G7": ":",
+    "Gb": ":",
+  },
+  "Ab": {
+    "Ab": "I:tonic",
+    "Am": ":",
+    "Am/G": ":",
+    "Am7": ":",
+    "B": ":",
+    "Bb": ":",
+    "Bb/D": ":",
+    "Bbmaj7": ":",
+    "Bm7-5": ":",
+    "C": ":",
+    "C#m": ":",
+    "C/E": ":",
+    "C/G": ":",
+    "C6": ":",
+    "C7": ":",
+    "C9": ":",
+    "CM7": ":",
+    "Cadd9": ":",
+    "Caug": ":",
+    "Cb": ":",
+    "Cdim": ":",
+    "Cdim7": ":",
+    "Cm": "IIIm:tonic",
+    "Cm7": "IIIm:tonic",
+    "Cm7b5": ":",
+    "Cmaj7": ":",
+    "Csus2": ":",
+    "Csus4": ":",
+    "D": ":",
+    "D/F#": ":",
+    "Db": "IV:subdominant",
+    "Dm7": ":",
+    "Eb": "V:dominant",
+    "Em": ":",
+    "Em7": ":",
+    "E♭": ":",
+    "F": ":",
+    "F#m": ":",
+    "F#m7b5": ":",
+    "Fb": ":",
+    "Fmaj7": ":",
+    "F♯m": "VIm:tonic",
+    "G": ":",
+    "G#m": ":",
+    "G/B": ":",
+    "G7": ":",
+    "Gb": ":",
+  },
+  "Am": {
+    "Ab": ":",
+    "Am": "Im:tonic",
+    "Am/G": "Im:tonic",
+    "Am7": "Im:tonic",
+    "B": ":",
+    "Bb": ":",
+    "Bb/D": ":",
+    "Bbmaj7": ":",
+    "Bm7-5": ":",
+    "C": "♭III:other",
+    "C#m": ":",
+    "C/E": "♭III:other",
+    "C/G": "♭III:other",
+    "C6": ":",
+    "C7": ":",
+    "C9": "♭III:other",
+    "CM7": "♭III:other",
+    "Cadd9": ":",
+    "Caug": ":",
+    "Cb": ":",
+    "Cdim": ":",
+    "Cdim7": ":",
+    "Cm": ":",
+    "Cm7": ":",
+    "Cm7b5": ":",
+    "Cmaj7": "♭III:other",
+    "Csus2": ":",
+    "Csus4": ":",
+    "D": ":",
+    "D/F#": ":",
+    "Db": ":",
+    "Dm7": "IVm:subdominant",
+    "Eb": ":",
+    "Em": "Vm:dominant",
+    "Em7": "Vm:dominant",
+    "E♭": ":",
+    "F": "♭VI:other",
+    "F#m": ":",
+    "F#m7b5": ":",
+    "Fb": ":",
+    "Fmaj7": "♭VI:other",
+    "F♯m": ":",
+    "G": "♭VII:other",
+    "G#m": ":",
+    "G/B": "♭VII:other",
+    "G7": "♭VII:other",
+    "Gb": ":",
+  },
+  "Bb": {
+    "Ab": ":",
+    "Am": ":",
+    "Am/G": ":",
+    "Am7": ":",
+    "B": ":",
+    "Bb": "I:tonic",
+    "Bb/D": "I:tonic",
+    "Bbmaj7": "I:tonic",
+    "Bm7-5": ":",
+    "C": ":",
+    "C#m": ":",
+    "C/E": ":",
+    "C/G": ":",
+    "C6": ":",
+    "C7": ":",
+    "C9": ":",
+    "CM7": ":",
+    "Cadd9": ":",
+    "Caug": ":",
+    "Cb": ":",
+    "Cdim": ":",
+    "Cdim7": ":",
+    "Cm": "IIm:subdominant",
+    "Cm7": "IIm:subdominant",
+    "Cm7b5": ":",
+    "Cmaj7": ":",
+    "Csus2": ":",
+    "Csus4": ":",
+    "D": ":",
+    "D/F#": ":",
+    "Db": ":",
+    "Dm7": "IIIm:tonic",
+    "Eb": "IV:subdominant",
+    "Em": ":",
+    "Em7": ":",
+    "E♭": ":",
+    "F": "V:dominant",
+    "F#m": ":",
+    "F#m7b5": ":",
+    "Fb": ":",
+    "Fmaj7": ":",
+    "F♯m": ":",
+    "G": ":",
+    "G#m": ":",
+    "G/B": ":",
+    "G7": ":",
+    "Gb": ":",
+  },
+  "Bbm": {
+    "Ab": "♭VII:other",
+    "Am": ":",
+    "Am/G": ":",
+    "Am7": ":",
+    "B": ":",
+    "Bb": ":",
+    "Bb/D": ":",
+    "Bbmaj7": ":",
+    "Bm7-5": ":",
+    "C": ":",
+    "C#m": ":",
+    "C/E": ":",
+    "C/G": ":",
+    "C6": ":",
+    "C7": ":",
+    "C9": ":",
+    "CM7": ":",
+    "Cadd9": ":",
+    "Caug": ":",
+    "Cb": ":",
+    "Cdim": "IIm♭5:other",
+    "Cdim7": ":",
+    "Cm": ":",
+    "Cm7": ":",
+    "Cm7b5": "IIm♭5:other",
+    "Cmaj7": ":",
+    "Csus2": ":",
+    "Csus4": ":",
+    "D": ":",
+    "D/F#": ":",
+    "Db": "♭III:other",
+    "Dm7": ":",
+    "Eb": ":",
+    "Em": ":",
+    "Em7": ":",
+    "E♭": ":",
+    "F": ":",
+    "F#m": ":",
+    "F#m7b5": ":",
+    "Fb": ":",
+    "Fmaj7": ":",
+    "F♯m": "Vm:dominant",
+    "G": ":",
+    "G#m": ":",
+    "G/B": ":",
+    "G7": ":",
+    "Gb": "♭VI:other",
+  },
+  "C": {
+    "Ab": ":",
+    "Am": "VIm:tonic",
+    "Am/G": "VIm:tonic",
+    "Am7": "VIm:tonic",
+    "B": ":",
+    "Bb": ":",
+    "Bb/D": ":",
+    "Bbmaj7": ":",
+    "Bm7-5": ":",
+    "C": "I:tonic",
+    "C#m": ":",
+    "C/E": "I:tonic",
+    "C/G": "I:tonic",
+    "C6": "I:tonic",
+    "C7": ":",
+    "C9": "I:tonic",
+    "CM7": "I:tonic",
+    "Cadd9": "I:tonic",
+    "Caug": ":",
+    "Cb": ":",
+    "Cdim": ":",
+    "Cdim7": ":",
+    "Cm": ":",
+    "Cm7": ":",
+    "Cm7b5": ":",
+    "Cmaj7": "I:tonic",
+    "Csus2": "I:tonic",
+    "Csus4": "I:tonic",
+    "D": ":",
+    "D/F#": ":",
+    "Db": ":",
+    "Dm7": "IIm:subdominant",
+    "Eb": ":",
+    "Em": "IIIm:tonic",
+    "Em7": "IIIm:tonic",
+    "E♭": ":",
+    "F": "IV:subdominant",
+    "F#m": ":",
+    "F#m7b5": ":",
+    "Fb": ":",
+    "Fmaj7": "IV:subdominant",
+    "F♯m": ":",
+    "G": "V:dominant",
+    "G#m": ":",
+    "G/B": "V:dominant",
+    "G7": "V:dominant",
+    "Gb": ":",
+  },
+  "C#m": {
+    "Ab": ":",
+    "Am": ":",
+    "Am/G": ":",
+    "Am7": ":",
+    "B": "♭VII:other",
+    "Bb": ":",
+    "Bb/D": ":",
+    "Bbmaj7": ":",
+    "Bm7-5": ":",
+    "C": ":",
+    "C#m": "Im:tonic",
+    "C/E": ":",
+    "C/G": ":",
+    "C6": ":",
+    "C7": ":",
+    "C9": ":",
+    "CM7": ":",
+    "Cadd9": ":",
+    "Caug": ":",
+    "Cb": "♭VII:other",
+    "Cdim": ":",
+    "Cdim7": ":",
+    "Cm": ":",
+    "Cm7": ":",
+    "Cm7b5": ":",
+    "Cmaj7": ":",
+    "Csus2": ":",
+    "Csus4": ":",
+    "D": ":",
+    "D/F#": ":",
+    "Db": ":",
+    "Dm7": ":",
+    "Eb": ":",
+    "Em": ":",
+    "Em7": ":",
+    "E♭": "♭III:other",
+    "F": ":",
+    "F#m": "IVm:subdominant",
+    "F#m7b5": ":",
+    "Fb": "♭III:other",
+    "Fmaj7": ":",
+    "F♯m": ":",
+    "G": ":",
+    "G#m": "Vm:dominant",
+    "G/B": ":",
+    "G7": ":",
+    "Gb": ":",
+  },
+  "D": {
+    "Ab": ":",
+    "Am": ":",
+    "Am/G": ":",
+    "Am7": ":",
+    "B": ":",
+    "Bb": ":",
+    "Bb/D": ":",
+    "Bbmaj7": ":",
+    "Bm7-5": "VIm:tonic",
+    "C": ":",
+    "C#m": ":",
+    "C/E": ":",
+    "C/G": ":",
+    "C6": ":",
+    "C7": ":",
+    "C9": ":",
+    "CM7": ":",
+    "Cadd9": ":",
+    "Caug": ":",
+    "Cb": ":",
+    "Cdim": ":",
+    "Cdim7": ":",
+    "Cm": ":",
+    "Cm7": ":",
+    "Cm7b5": ":",
+    "Cmaj7": ":",
+    "Csus2": ":",
+    "Csus4": ":",
+    "D": "I:tonic",
+    "D/F#": "I:tonic",
+    "Db": ":",
+    "Dm7": ":",
+    "Eb": ":",
+    "Em": "IIm:subdominant",
+    "Em7": "IIm:subdominant",
+    "E♭": ":",
+    "F": ":",
+    "F#m": "IIIm:tonic",
+    "F#m7b5": ":",
+    "Fb": ":",
+    "Fmaj7": ":",
+    "F♯m": ":",
+    "G": "IV:subdominant",
+    "G#m": ":",
+    "G/B": "IV:subdominant",
+    "G7": ":",
+    "Gb": ":",
+  },
+  "Dm": {
+    "Ab": ":",
+    "Am": "Vm:dominant",
+    "Am/G": "Vm:dominant",
+    "Am7": "Vm:dominant",
+    "B": ":",
+    "Bb": "♭VI:other",
+    "Bb/D": "♭VI:other",
+    "Bbmaj7": "♭VI:other",
+    "Bm7-5": ":",
+    "C": "♭VII:other",
+    "C#m": ":",
+    "C/E": "♭VII:other",
+    "C/G": "♭VII:other",
+    "C6": ":",
+    "C7": "♭VII:other",
+    "C9": "♭VII:other",
+    "CM7": ":",
+    "Cadd9": ":",
+    "Caug": ":",
+    "Cb": ":",
+    "Cdim": ":",
+    "Cdim7": ":",
+    "Cm": ":",
+    "Cm7": ":",
+    "Cm7b5": ":",
+    "Cmaj7": ":",
+    "Csus2": ":",
+    "Csus4": ":",
+    "D": ":",
+    "D/F#": ":",
+    "Db": ":",
+    "Dm7": "Im:tonic",
+    "Eb": ":",
+    "Em": ":",
+    "Em7": ":",
+    "E♭": ":",
+    "F": "♭III:other",
+    "F#m": ":",
+    "F#m7b5": ":",
+    "Fb": ":",
+    "Fmaj7": "♭III:other",
+    "F♯m": ":",
+    "G": ":",
+    "G#m": ":",
+    "G/B": ":",
+    "G7": ":",
+    "Gb": ":",
+  },
+  "E": {
+    "Ab": ":",
+    "Am": ":",
+    "Am/G": ":",
+    "Am7": ":",
+    "B": "V:dominant",
+    "Bb": ":",
+    "Bb/D": ":",
+    "Bbmaj7": ":",
+    "Bm7-5": ":",
+    "C": ":",
+    "C#m": "VIm:tonic",
+    "C/E": ":",
+    "C/G": ":",
+    "C6": ":",
+    "C7": ":",
+    "C9": ":",
+    "CM7": ":",
+    "Cadd9": ":",
+    "Caug": ":",
+    "Cb": "V:dominant",
+    "Cdim": ":",
+    "Cdim7": ":",
+    "Cm": ":",
+    "Cm7": ":",
+    "Cm7b5": ":",
+    "Cmaj7": ":",
+    "Csus2": ":",
+    "Csus4": ":",
+    "D": ":",
+    "D/F#": ":",
+    "Db": ":",
+    "Dm7": ":",
+    "Eb": ":",
+    "Em": ":",
+    "Em7": ":",
+    "E♭": "I:tonic",
+    "F": ":",
+    "F#m": "IIm:subdominant",
+    "F#m7b5": ":",
+    "Fb": "I:tonic",
+    "Fmaj7": ":",
+    "F♯m": ":",
+    "G": ":",
+    "G#m": "IIIm:tonic",
+    "G/B": ":",
+    "G7": ":",
+    "Gb": ":",
+  },
+  "Eb": {
+    "Ab": "IV:subdominant",
+    "Am": ":",
+    "Am/G": ":",
+    "Am7": ":",
+    "B": ":",
+    "Bb": "V:dominant",
+    "Bb/D": "V:dominant",
+    "Bbmaj7": ":",
+    "Bm7-5": ":",
+    "C": ":",
+    "C#m": ":",
+    "C/E": ":",
+    "C/G": ":",
+    "C6": ":",
+    "C7": ":",
+    "C9": ":",
+    "CM7": ":",
+    "Cadd9": ":",
+    "Caug": ":",
+    "Cb": ":",
+    "Cdim": ":",
+    "Cdim7": ":",
+    "Cm": "VIm:tonic",
+    "Cm7": "VIm:tonic",
+    "Cm7b5": ":",
+    "Cmaj7": ":",
+    "Csus2": ":",
+    "Csus4": ":",
+    "D": ":",
+    "D/F#": ":",
+    "Db": ":",
+    "Dm7": ":",
+    "Eb": "I:tonic",
+    "Em": ":",
+    "Em7": ":",
+    "E♭": ":",
+    "F": ":",
+    "F#m": ":",
+    "F#m7b5": ":",
+    "Fb": ":",
+    "Fmaj7": ":",
+    "F♯m": "IIm:subdominant",
+    "G": ":",
+    "G#m": ":",
+    "G/B": ":",
+    "G7": ":",
+    "Gb": ":",
+  },
+  "Em": {
+    "Ab": ":",
+    "Am": "IVm:subdominant",
+    "Am/G": "IVm:subdominant",
+    "Am7": "IVm:subdominant",
+    "B": ":",
+    "Bb": ":",
+    "Bb/D": ":",
+    "Bbmaj7": ":",
+    "Bm7-5": "Vm:dominant",
+    "C": "♭VI:other",
+    "C#m": ":",
+    "C/E": "♭VI:other",
+    "C/G": "♭VI:other",
+    "C6": ":",
+    "C7": ":",
+    "C9": "♭VI:other",
+    "CM7": "♭VI:other",
+    "Cadd9": ":",
+    "Caug": ":",
+    "Cb": ":",
+    "Cdim": ":",
+    "Cdim7": ":",
+    "Cm": ":",
+    "Cm7": ":",
+    "Cm7b5": ":",
+    "Cmaj7": "♭VI:other",
+    "Csus2": ":",
+    "Csus4": ":",
+    "D": "♭VII:other",
+    "D/F#": "♭VII:other",
+    "Db": ":",
+    "Dm7": ":",
+    "Eb": ":",
+    "Em": "Im:tonic",
+    "Em7": "Im:tonic",
+    "E♭": ":",
+    "F": ":",
+    "F#m": ":",
+    "F#m7b5": "IIm♭5:other",
+    "Fb": ":",
+    "Fmaj7": ":",
+    "F♯m": ":",
+    "G": "♭III:other",
+    "G#m": ":",
+    "G/B": "♭III:other",
+    "G7": ":",
+    "Gb": ":",
+  },
+  "F": {
+    "Ab": ":",
+    "Am": "IIIm:tonic",
+    "Am/G": "IIIm:tonic",
+    "Am7": "IIIm:tonic",
+    "B": ":",
+    "Bb": "IV:subdominant",
+    "Bb/D": "IV:subdominant",
+    "Bbmaj7": "IV:subdominant",
+    "Bm7-5": ":",
+    "C": "V:dominant",
+    "C#m": ":",
+    "C/E": "V:dominant",
+    "C/G": "V:dominant",
+    "C6": ":",
+    "C7": "V:dominant",
+    "C9": "V:dominant",
+    "CM7": ":",
+    "Cadd9": ":",
+    "Caug": ":",
+    "Cb": ":",
+    "Cdim": ":",
+    "Cdim7": ":",
+    "Cm": ":",
+    "Cm7": ":",
+    "Cm7b5": ":",
+    "Cmaj7": ":",
+    "Csus2": ":",
+    "Csus4": "V:dominant",
+    "D": ":",
+    "D/F#": ":",
+    "Db": ":",
+    "Dm7": "VIm:tonic",
+    "Eb": ":",
+    "Em": ":",
+    "Em7": ":",
+    "E♭": ":",
+    "F": "I:tonic",
+    "F#m": ":",
+    "F#m7b5": ":",
+    "Fb": ":",
+    "Fmaj7": "I:tonic",
+    "F♯m": ":",
+    "G": ":",
+    "G#m": ":",
+    "G/B": ":",
+    "G7": ":",
+    "Gb": ":",
+  },
+  "F#m": {
+    "Ab": ":",
+    "Am": ":",
+    "Am/G": ":",
+    "Am7": ":",
+    "B": ":",
+    "Bb": ":",
+    "Bb/D": ":",
+    "Bbmaj7": ":",
+    "Bm7-5": "IVm:subdominant",
+    "C": ":",
+    "C#m": "Vm:dominant",
+    "C/E": ":",
+    "C/G": ":",
+    "C6": ":",
+    "C7": ":",
+    "C9": ":",
+    "CM7": ":",
+    "Cadd9": ":",
+    "Caug": ":",
+    "Cb": ":",
+    "Cdim": ":",
+    "Cdim7": ":",
+    "Cm": ":",
+    "Cm7": ":",
+    "Cm7b5": ":",
+    "Cmaj7": ":",
+    "Csus2": ":",
+    "Csus4": ":",
+    "D": "♭VI:other",
+    "D/F#": "♭VI:other",
+    "Db": ":",
+    "Dm7": ":",
+    "Eb": ":",
+    "Em": ":",
+    "Em7": ":",
+    "E♭": "♭VII:other",
+    "F": ":",
+    "F#m": "Im:tonic",
+    "F#m7b5": ":",
+    "Fb": "♭VII:other",
+    "Fmaj7": ":",
+    "F♯m": ":",
+    "G": ":",
+    "G#m": ":",
+    "G/B": ":",
+    "G7": ":",
+    "Gb": ":",
+  },
+  "G": {
+    "Ab": ":",
+    "Am": "IIm:subdominant",
+    "Am/G": "IIm:subdominant",
+    "Am7": "IIm:subdominant",
+    "B": ":",
+    "Bb": ":",
+    "Bb/D": ":",
+    "Bbmaj7": ":",
+    "Bm7-5": "IIIm:tonic",
+    "C": "IV:subdominant",
+    "C#m": ":",
+    "C/E": "IV:subdominant",
+    "C/G": "IV:subdominant",
+    "C6": "IV:subdominant",
+    "C7": ":",
+    "C9": "IV:subdominant",
+    "CM7": "IV:subdominant",
+    "Cadd9": "IV:subdominant",
+    "Caug": ":",
+    "Cb": ":",
+    "Cdim": ":",
+    "Cdim7": ":",
+    "Cm": ":",
+    "Cm7": ":",
+    "Cm7b5": ":",
+    "Cmaj7": "IV:subdominant",
+    "Csus2": ":",
+    "Csus4": ":",
+    "D": "V:dominant",
+    "D/F#": "V:dominant",
+    "Db": ":",
+    "Dm7": ":",
+    "Eb": ":",
+    "Em": "VIm:tonic",
+    "Em7": "VIm:tonic",
+    "E♭": ":",
+    "F": ":",
+    "F#m": ":",
+    "F#m7b5": "VIIm♭5:dominant",
+    "Fb": ":",
+    "Fmaj7": ":",
+    "F♯m": ":",
+    "G": "I:tonic",
+    "G#m": ":",
+    "G/B": "I:tonic",
+    "G7": ":",
+    "Gb": ":",
+  },
+}
+`;
+
+exports[`degreeAnalyzer > getDegreeMap 1`] = `
+{
+  "A": {
+    "A": "I",
+    "Ab": "VIIm♭5",
+    "B": "IIm",
+    "C#": "IIIm",
+    "D": "IV",
+    "Db": "IIIm",
+    "E": "V",
+    "F#": "VIm",
+    "G#": "VIIm♭5",
+    "Gb": "VIm",
+  },
+  "Ab": {
+    "A#": "IIm",
+    "Ab": "I",
+    "Bb": "IIm",
+    "C": "IIIm",
+    "C#": "IV",
+    "D#": "V",
+    "Db": "IV",
+    "Eb": "V",
+    "F": "VIm",
+    "G": "VIIm♭5",
+    "G#": "I",
+  },
+  "Am": {
+    "A": "Im",
+    "B": "IIm♭5",
+    "C": "♭III",
+    "D": "IVm",
+    "E": "Vm",
+    "F": "♭VI",
+    "G": "♭VII",
+  },
+  "Bb": {
+    "A": "VIIm♭5",
+    "A#": "I",
+    "Bb": "I",
+    "C": "IIm",
+    "D": "IIIm",
+    "D#": "IV",
+    "Eb": "IV",
+    "F": "V",
+    "G": "VIm",
+  },
+  "Bbm": {
+    "A#": "Im",
+    "Ab": "♭VII",
+    "Bb": "Im",
+    "C": "IIm♭5",
+    "C#": "♭III",
+    "D#": "IVm",
+    "Db": "♭III",
+    "Eb": "IVm",
+    "F": "Vm",
+    "F#": "♭VI",
+    "G#": "♭VII",
+    "Gb": "♭VI",
+  },
+  "C": {
+    "A": "VIm",
+    "B": "VIIm♭5",
+    "C": "I",
+    "D": "IIm",
+    "E": "IIIm",
+    "F": "IV",
+    "G": "V",
+  },
+  "C#m": {
+    "A": "♭VI",
+    "Ab": "Vm",
+    "B": "♭VII",
+    "C#": "Im",
+    "D#": "IIm♭5",
+    "Db": "Im",
+    "E": "♭III",
+    "Eb": "IIm♭5",
+    "F#": "IVm",
+    "G#": "Vm",
+    "Gb": "IVm",
+  },
+  "D": {
+    "A": "V",
+    "B": "VIm",
+    "C#": "VIIm♭5",
+    "D": "I",
+    "Db": "VIIm♭5",
+    "E": "IIm",
+    "F#": "IIIm",
+    "G": "IV",
+    "Gb": "IIIm",
+  },
+  "Dm": {
+    "A": "Vm",
+    "A#": "♭VI",
+    "Bb": "♭VI",
+    "C": "♭VII",
+    "D": "Im",
+    "E": "IIm♭5",
+    "F": "♭III",
+    "G": "IVm",
+  },
+  "E": {
+    "A": "IV",
+    "Ab": "IIIm",
+    "B": "V",
+    "C#": "VIm",
+    "D#": "VIIm♭5",
+    "Db": "VIm",
+    "E": "I",
+    "Eb": "VIIm♭5",
+    "F#": "IIm",
+    "G#": "IIIm",
+    "Gb": "IIm",
+  },
+  "Eb": {
+    "A#": "V",
+    "Ab": "IV",
+    "Bb": "V",
+    "C": "VIm",
+    "D": "VIIm♭5",
+    "D#": "I",
+    "Eb": "I",
+    "F": "IIm",
+    "G": "IIIm",
+    "G#": "IV",
+  },
+  "Em": {
+    "A": "IVm",
+    "B": "Vm",
+    "C": "♭VI",
+    "D": "♭VII",
+    "E": "Im",
+    "F#": "IIm♭5",
+    "G": "♭III",
+    "Gb": "IIm♭5",
+  },
+  "F": {
+    "A": "IIIm",
+    "A#": "IV",
+    "Bb": "IV",
+    "C": "V",
+    "D": "VIm",
+    "E": "VIIm♭5",
+    "F": "I",
+    "G": "IIm",
+  },
+  "F#m": {
+    "A": "♭III",
+    "Ab": "IIm♭5",
+    "B": "IVm",
+    "C#": "Vm",
+    "D": "♭VI",
+    "Db": "Vm",
+    "E": "♭VII",
+    "F#": "Im",
+    "G#": "IIm♭5",
+    "Gb": "Im",
+  },
+  "G": {
+    "A": "IIm",
+    "B": "IIIm",
+    "C": "IV",
+    "D": "V",
+    "E": "VIm",
+    "F#": "VIIm♭5",
+    "G": "I",
+    "Gb": "VIIm♭5",
+  },
+}
+`;
+
+exports[`keyData > getKeyInfo 1`] = `
+[
+  {
+    "bassPoint": "開放弦が多く使えるキー。E・A・D・G弦の開放音が活躍する弾きやすいキー。",
+    "diatonicChords": [
+      {
+        "chord": "C",
+        "roman": "I",
+      },
+      {
+        "chord": "Dm",
+        "roman": "IIm",
+      },
+      {
+        "chord": "Em",
+        "roman": "IIIm",
+      },
+      {
+        "chord": "F",
+        "roman": "IV",
+      },
+      {
+        "chord": "G",
+        "roman": "V",
+      },
+      {
+        "chord": "Am",
+        "roman": "VIm",
+      },
+      {
+        "chord": "Bm7b5",
+        "roman": "VIIm♭5",
+      },
+    ],
+    "diatonicDescription": "Cキーで自然に使えるコード一覧。この中のコードだけで曲が作れる。",
+    "isMinor": false,
+    "key": "C",
+    "progressions": [
+      {
+        "chords": "C → G → Am → F",
+        "degrees": "I → V → VIm → IV",
+        "description": "Jポップで最もよく使われる。明るく感動的な流れ。",
+        "name": "王道進行",
+      },
+      {
+        "chords": "C → G → Am → Em → F → C → F → G",
+        "degrees": "I → V → VIm → IIIm → IV → I → IV → V",
+        "description": "クラシック由来。壮大で美しい流れ。",
+        "name": "カノン進行",
+      },
+      {
+        "chords": "C → Am → F → G",
+        "degrees": "I → VIm → IV → V",
+        "description": "50年代ロック・ポップスの定番。明るくシンプル。",
+        "name": "循環進行",
+      },
+      {
+        "chords": "C → A# → G# → G",
+        "degrees": "I → ♭VII → ♭VI → V",
+        "description": "ベースラインが半音下降。ドラマチックな雰囲気。",
+        "name": "下降進行",
+      },
+      {
+        "chords": "C → F → C → G → F → C",
+        "degrees": "I → IV → I → V → IV → I",
+        "description": "ロック・R&Bの基本。グルーヴ重視。",
+        "name": "ブルース進行",
+      },
+      {
+        "chords": "Fmaj7 → Em7 → Am7",
+        "degrees": "IVmaj7 → IIIm7 → VIm7",
+        "description": "おしゃれ・ネオソウル系の定番。",
+        "name": "Just the Two of Us進行",
+      },
+    ],
+    "scaleNotes": [
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "A",
+      "B",
+    ],
+    "scales": [
+      {
+        "description": "明るい響き。メジャーキーの基本スケール。",
+        "name": "メジャースケール",
+        "notes": [
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "A",
+          "B",
+        ],
+      },
+      {
+        "description": "メジャーから4・7度を抜いた5音。明るくシンプル。",
+        "name": "メジャーペンタトニック",
+        "notes": [
+          "C",
+          "D",
+          "E",
+          "G",
+          "A",
+        ],
+      },
+      {
+        "description": "メジャーペンタ + ♭3rd。渋みが出る。",
+        "name": "ブルーススケール",
+        "notes": [
+          "C",
+          "D",
+          "D#",
+          "E",
+          "G",
+          "A",
+        ],
+      },
+    ],
+  },
+  {
+    "bassPoint": "開放弦が多く使えるキー。E・A・D・G弦の開放音が活躍する弾きやすいキー。",
+    "diatonicChords": [
+      {
+        "chord": "G",
+        "roman": "I",
+      },
+      {
+        "chord": "Am",
+        "roman": "IIm",
+      },
+      {
+        "chord": "Bm",
+        "roman": "IIIm",
+      },
+      {
+        "chord": "C",
+        "roman": "IV",
+      },
+      {
+        "chord": "D",
+        "roman": "V",
+      },
+      {
+        "chord": "Em",
+        "roman": "VIm",
+      },
+      {
+        "chord": "F#m7b5",
+        "roman": "VIIm♭5",
+      },
+    ],
+    "diatonicDescription": "Gキーで自然に使えるコード一覧。この中のコードだけで曲が作れる。",
+    "isMinor": false,
+    "key": "G",
+    "progressions": [
+      {
+        "chords": "G → D → Em → C",
+        "degrees": "I → V → VIm → IV",
+        "description": "Jポップで最もよく使われる。明るく感動的な流れ。",
+        "name": "王道進行",
+      },
+      {
+        "chords": "G → D → Em → Bm → C → G → C → D",
+        "degrees": "I → V → VIm → IIIm → IV → I → IV → V",
+        "description": "クラシック由来。壮大で美しい流れ。",
+        "name": "カノン進行",
+      },
+      {
+        "chords": "G → Em → C → D",
+        "degrees": "I → VIm → IV → V",
+        "description": "50年代ロック・ポップスの定番。明るくシンプル。",
+        "name": "循環進行",
+      },
+      {
+        "chords": "G → F → D# → D",
+        "degrees": "I → ♭VII → ♭VI → V",
+        "description": "ベースラインが半音下降。ドラマチックな雰囲気。",
+        "name": "下降進行",
+      },
+      {
+        "chords": "G → C → G → D → C → G",
+        "degrees": "I → IV → I → V → IV → I",
+        "description": "ロック・R&Bの基本。グルーヴ重視。",
+        "name": "ブルース進行",
+      },
+      {
+        "chords": "Cmaj7 → Bm7 → Em7",
+        "degrees": "IVmaj7 → IIIm7 → VIm7",
+        "description": "おしゃれ・ネオソウル系の定番。",
+        "name": "Just the Two of Us進行",
+      },
+    ],
+    "scaleNotes": [
+      "G",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F#",
+    ],
+    "scales": [
+      {
+        "description": "明るい響き。メジャーキーの基本スケール。",
+        "name": "メジャースケール",
+        "notes": [
+          "G",
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F#",
+        ],
+      },
+      {
+        "description": "メジャーから4・7度を抜いた5音。明るくシンプル。",
+        "name": "メジャーペンタトニック",
+        "notes": [
+          "G",
+          "A",
+          "B",
+          "D",
+          "E",
+        ],
+      },
+      {
+        "description": "メジャーペンタ + ♭3rd。渋みが出る。",
+        "name": "ブルーススケール",
+        "notes": [
+          "G",
+          "A",
+          "A#",
+          "B",
+          "D",
+          "E",
+        ],
+      },
+    ],
+  },
+  {
+    "bassPoint": "ハイポジション中心のキー。7〜12フレット付近を使う練習になる。",
+    "diatonicChords": [
+      {
+        "chord": "A#",
+        "roman": "I",
+      },
+      {
+        "chord": "Cm",
+        "roman": "IIm",
+      },
+      {
+        "chord": "Dm",
+        "roman": "IIIm",
+      },
+      {
+        "chord": "D#",
+        "roman": "IV",
+      },
+      {
+        "chord": "F",
+        "roman": "V",
+      },
+      {
+        "chord": "Gm",
+        "roman": "VIm",
+      },
+      {
+        "chord": "Am7b5",
+        "roman": "VIIm♭5",
+      },
+    ],
+    "diatonicDescription": "Bbキーで自然に使えるコード一覧。この中のコードだけで曲が作れる。",
+    "isMinor": false,
+    "key": "Bb",
+    "progressions": [
+      {
+        "chords": "A# → F → Gm → D#",
+        "degrees": "I → V → VIm → IV",
+        "description": "Jポップで最もよく使われる。明るく感動的な流れ。",
+        "name": "王道進行",
+      },
+      {
+        "chords": "A# → F → Gm → Dm → D# → A# → D# → F",
+        "degrees": "I → V → VIm → IIIm → IV → I → IV → V",
+        "description": "クラシック由来。壮大で美しい流れ。",
+        "name": "カノン進行",
+      },
+      {
+        "chords": "A# → Gm → D# → F",
+        "degrees": "I → VIm → IV → V",
+        "description": "50年代ロック・ポップスの定番。明るくシンプル。",
+        "name": "循環進行",
+      },
+      {
+        "chords": "A# → G# → F# → F",
+        "degrees": "I → ♭VII → ♭VI → V",
+        "description": "ベースラインが半音下降。ドラマチックな雰囲気。",
+        "name": "下降進行",
+      },
+      {
+        "chords": "A# → D# → A# → F → D# → A#",
+        "degrees": "I → IV → I → V → IV → I",
+        "description": "ロック・R&Bの基本。グルーヴ重視。",
+        "name": "ブルース進行",
+      },
+      {
+        "chords": "D#maj7 → Dm7 → Gm7",
+        "degrees": "IVmaj7 → IIIm7 → VIm7",
+        "description": "おしゃれ・ネオソウル系の定番。",
+        "name": "Just the Two of Us進行",
+      },
+    ],
+    "scaleNotes": [
+      "A#",
+      "C",
+      "D",
+      "D#",
+      "F",
+      "G",
+      "A",
+    ],
+    "scales": [
+      {
+        "description": "明るい響き。メジャーキーの基本スケール。",
+        "name": "メジャースケール",
+        "notes": [
+          "A#",
+          "C",
+          "D",
+          "D#",
+          "F",
+          "G",
+          "A",
+        ],
+      },
+      {
+        "description": "メジャーから4・7度を抜いた5音。明るくシンプル。",
+        "name": "メジャーペンタトニック",
+        "notes": [
+          "A#",
+          "C",
+          "D",
+          "F",
+          "G",
+        ],
+      },
+      {
+        "description": "メジャーペンタ + ♭3rd。渋みが出る。",
+        "name": "ブルーススケール",
+        "notes": [
+          "A#",
+          "C",
+          "C#",
+          "D",
+          "F",
+          "G",
+        ],
+      },
+    ],
+  },
+  {
+    "bassPoint": "開放弦が多く使えるキー。E・A・D弦の開放音がそのまま使えて弾きやすい。",
+    "diatonicChords": [
+      {
+        "chord": "Am",
+        "roman": "Im",
+      },
+      {
+        "chord": "Bm7b5",
+        "roman": "IIm♭5",
+      },
+      {
+        "chord": "C",
+        "roman": "♭III",
+      },
+      {
+        "chord": "Dm",
+        "roman": "IVm",
+      },
+      {
+        "chord": "Em",
+        "roman": "Vm",
+      },
+      {
+        "chord": "F",
+        "roman": "♭VI",
+      },
+      {
+        "chord": "G",
+        "roman": "♭VII",
+      },
+    ],
+    "diatonicDescription": "Amキーで自然に使えるコード一覧。この中のコードだけで曲が作れる。",
+    "isMinor": true,
+    "key": "Am",
+    "progressions": [
+      {
+        "chords": "Am → G → F → G",
+        "degrees": "Im → ♭VII → ♭VI → ♭VII",
+        "description": "マイナーキーの最も基本的な循環。暗く落ち着いた雰囲気。",
+        "name": "基本マイナー進行",
+      },
+      {
+        "chords": "Am → F → C → G",
+        "degrees": "Im → ♭VI → ♭III → ♭VII",
+        "description": "Jポップのマイナー版王道。切なさと美しさが共存。",
+        "name": "悲しみの王道",
+      },
+      {
+        "chords": "Dm → G → F → E",
+        "degrees": "IVm → ♭VII → ♭VI → V",
+        "description": "スペイン・フラメンコ由来。情熱的でドラマチック。",
+        "name": "フラメンコ進行",
+      },
+      {
+        "chords": "Am → G → F → Em",
+        "degrees": "Im → ♭VII → ♭VI → Vm",
+        "description": "クラシック・フラメンコの定番下降進行。緊張感がある。",
+        "name": "Andalusian Cadence",
+      },
+      {
+        "chords": "Am → Dm → Am → E → Dm → Am",
+        "degrees": "Im → IVm → Im → V → IVm → Im",
+        "description": "ブルースのマイナー版。哀愁とグルーヴ。",
+        "name": "マイナーブルース",
+      },
+      {
+        "chords": "Am → Dm → G → C",
+        "degrees": "Im → IVm → ♭VII → ♭III",
+        "description": "映画・ドラマBGMによく登場。物悲しく美しい。",
+        "name": "夜想進行",
+      },
+    ],
+    "scaleNotes": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+    ],
+    "scales": [
+      {
+        "description": "暗い響き。マイナーキーの基本スケール。",
+        "name": "ナチュラルマイナースケール",
+        "notes": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+        ],
+      },
+      {
+        "description": "マイナーから2・6度を抜いた5音。ロック・ブルースの基本。",
+        "name": "マイナーペンタトニック",
+        "notes": [
+          "A",
+          "C",
+          "D",
+          "E",
+          "G",
+        ],
+      },
+      {
+        "description": "マイナーペンタ + ♭5th。最も渋い響き。",
+        "name": "ブルーススケール",
+        "notes": [
+          "A",
+          "C",
+          "D",
+          "D#",
+          "E",
+          "G",
+        ],
+      },
+    ],
+  },
+  {
+    "bassPoint": "ハイポジション中心のキー。7〜12フレット付近を使う練習になる。",
+    "diatonicChords": [
+      {
+        "chord": "F#m",
+        "roman": "Im",
+      },
+      {
+        "chord": "G#m7b5",
+        "roman": "IIm♭5",
+      },
+      {
+        "chord": "A",
+        "roman": "♭III",
+      },
+      {
+        "chord": "Bm",
+        "roman": "IVm",
+      },
+      {
+        "chord": "C#m",
+        "roman": "Vm",
+      },
+      {
+        "chord": "D",
+        "roman": "♭VI",
+      },
+      {
+        "chord": "E",
+        "roman": "♭VII",
+      },
+    ],
+    "diatonicDescription": "F#mキーで自然に使えるコード一覧。この中のコードだけで曲が作れる。",
+    "isMinor": true,
+    "key": "F#m",
+    "progressions": [
+      {
+        "chords": "F#m → E → D → E",
+        "degrees": "Im → ♭VII → ♭VI → ♭VII",
+        "description": "マイナーキーの最も基本的な循環。暗く落ち着いた雰囲気。",
+        "name": "基本マイナー進行",
+      },
+      {
+        "chords": "F#m → D → A → E",
+        "degrees": "Im → ♭VI → ♭III → ♭VII",
+        "description": "Jポップのマイナー版王道。切なさと美しさが共存。",
+        "name": "悲しみの王道",
+      },
+      {
+        "chords": "Bm → E → D → C#",
+        "degrees": "IVm → ♭VII → ♭VI → V",
+        "description": "スペイン・フラメンコ由来。情熱的でドラマチック。",
+        "name": "フラメンコ進行",
+      },
+      {
+        "chords": "F#m → E → D → C#m",
+        "degrees": "Im → ♭VII → ♭VI → Vm",
+        "description": "クラシック・フラメンコの定番下降進行。緊張感がある。",
+        "name": "Andalusian Cadence",
+      },
+      {
+        "chords": "F#m → Bm → F#m → C# → Bm → F#m",
+        "degrees": "Im → IVm → Im → V → IVm → Im",
+        "description": "ブルースのマイナー版。哀愁とグルーヴ。",
+        "name": "マイナーブルース",
+      },
+      {
+        "chords": "F#m → Bm → E → A",
+        "degrees": "Im → IVm → ♭VII → ♭III",
+        "description": "映画・ドラマBGMによく登場。物悲しく美しい。",
+        "name": "夜想進行",
+      },
+    ],
+    "scaleNotes": [
+      "F#",
+      "G#",
+      "A",
+      "B",
+      "C#",
+      "D",
+      "E",
+    ],
+    "scales": [
+      {
+        "description": "暗い響き。マイナーキーの基本スケール。",
+        "name": "ナチュラルマイナースケール",
+        "notes": [
+          "F#",
+          "G#",
+          "A",
+          "B",
+          "C#",
+          "D",
+          "E",
+        ],
+      },
+      {
+        "description": "マイナーから2・6度を抜いた5音。ロック・ブルースの基本。",
+        "name": "マイナーペンタトニック",
+        "notes": [
+          "F#",
+          "A",
+          "B",
+          "C#",
+          "E",
+        ],
+      },
+      {
+        "description": "マイナーペンタ + ♭5th。最も渋い響き。",
+        "name": "ブルーススケール",
+        "notes": [
+          "F#",
+          "A",
+          "B",
+          "C",
+          "C#",
+          "E",
+        ],
+      },
+    ],
+  },
+  {
+    "bassPoint": "ハイポジション中心のキー。7〜12フレット付近を使う練習になる。",
+    "diatonicChords": [
+      {
+        "chord": "D#",
+        "roman": "I",
+      },
+      {
+        "chord": "Fm",
+        "roman": "IIm",
+      },
+      {
+        "chord": "Gm",
+        "roman": "IIIm",
+      },
+      {
+        "chord": "G#",
+        "roman": "IV",
+      },
+      {
+        "chord": "A#",
+        "roman": "V",
+      },
+      {
+        "chord": "Cm",
+        "roman": "VIm",
+      },
+      {
+        "chord": "Dm7b5",
+        "roman": "VIIm♭5",
+      },
+    ],
+    "diatonicDescription": "Ebキーで自然に使えるコード一覧。この中のコードだけで曲が作れる。",
+    "isMinor": false,
+    "key": "Eb",
+    "progressions": [
+      {
+        "chords": "D# → A# → Cm → G#",
+        "degrees": "I → V → VIm → IV",
+        "description": "Jポップで最もよく使われる。明るく感動的な流れ。",
+        "name": "王道進行",
+      },
+      {
+        "chords": "D# → A# → Cm → Gm → G# → D# → G# → A#",
+        "degrees": "I → V → VIm → IIIm → IV → I → IV → V",
+        "description": "クラシック由来。壮大で美しい流れ。",
+        "name": "カノン進行",
+      },
+      {
+        "chords": "D# → Cm → G# → A#",
+        "degrees": "I → VIm → IV → V",
+        "description": "50年代ロック・ポップスの定番。明るくシンプル。",
+        "name": "循環進行",
+      },
+      {
+        "chords": "D# → C# → B → A#",
+        "degrees": "I → ♭VII → ♭VI → V",
+        "description": "ベースラインが半音下降。ドラマチックな雰囲気。",
+        "name": "下降進行",
+      },
+      {
+        "chords": "D# → G# → D# → A# → G# → D#",
+        "degrees": "I → IV → I → V → IV → I",
+        "description": "ロック・R&Bの基本。グルーヴ重視。",
+        "name": "ブルース進行",
+      },
+      {
+        "chords": "G#maj7 → Gm7 → Cm7",
+        "degrees": "IVmaj7 → IIIm7 → VIm7",
+        "description": "おしゃれ・ネオソウル系の定番。",
+        "name": "Just the Two of Us進行",
+      },
+    ],
+    "scaleNotes": [
+      "D#",
+      "F",
+      "G",
+      "G#",
+      "A#",
+      "C",
+      "D",
+    ],
+    "scales": [
+      {
+        "description": "明るい響き。メジャーキーの基本スケール。",
+        "name": "メジャースケール",
+        "notes": [
+          "D#",
+          "F",
+          "G",
+          "G#",
+          "A#",
+          "C",
+          "D",
+        ],
+      },
+      {
+        "description": "メジャーから4・7度を抜いた5音。明るくシンプル。",
+        "name": "メジャーペンタトニック",
+        "notes": [
+          "D#",
+          "F",
+          "G",
+          "A#",
+          "C",
+        ],
+      },
+      {
+        "description": "メジャーペンタ + ♭3rd。渋みが出る。",
+        "name": "ブルーススケール",
+        "notes": [
+          "D#",
+          "F",
+          "F#",
+          "G",
+          "A#",
+          "C",
+        ],
+      },
+    ],
+  },
+  {
+    "bassPoint": "ハイポジション中心のキー。7〜12フレット付近を使う練習になる。",
+    "diatonicChords": [
+      {
+        "chord": "C#m",
+        "roman": "Im",
+      },
+      {
+        "chord": "D#m7b5",
+        "roman": "IIm♭5",
+      },
+      {
+        "chord": "E",
+        "roman": "♭III",
+      },
+      {
+        "chord": "F#m",
+        "roman": "IVm",
+      },
+      {
+        "chord": "G#m",
+        "roman": "Vm",
+      },
+      {
+        "chord": "A",
+        "roman": "♭VI",
+      },
+      {
+        "chord": "B",
+        "roman": "♭VII",
+      },
+    ],
+    "diatonicDescription": "C#mキーで自然に使えるコード一覧。この中のコードだけで曲が作れる。",
+    "isMinor": true,
+    "key": "C#m",
+    "progressions": [
+      {
+        "chords": "C#m → B → A → B",
+        "degrees": "Im → ♭VII → ♭VI → ♭VII",
+        "description": "マイナーキーの最も基本的な循環。暗く落ち着いた雰囲気。",
+        "name": "基本マイナー進行",
+      },
+      {
+        "chords": "C#m → A → E → B",
+        "degrees": "Im → ♭VI → ♭III → ♭VII",
+        "description": "Jポップのマイナー版王道。切なさと美しさが共存。",
+        "name": "悲しみの王道",
+      },
+      {
+        "chords": "F#m → B → A → G#",
+        "degrees": "IVm → ♭VII → ♭VI → V",
+        "description": "スペイン・フラメンコ由来。情熱的でドラマチック。",
+        "name": "フラメンコ進行",
+      },
+      {
+        "chords": "C#m → B → A → G#m",
+        "degrees": "Im → ♭VII → ♭VI → Vm",
+        "description": "クラシック・フラメンコの定番下降進行。緊張感がある。",
+        "name": "Andalusian Cadence",
+      },
+      {
+        "chords": "C#m → F#m → C#m → G# → F#m → C#m",
+        "degrees": "Im → IVm → Im → V → IVm → Im",
+        "description": "ブルースのマイナー版。哀愁とグルーヴ。",
+        "name": "マイナーブルース",
+      },
+      {
+        "chords": "C#m → F#m → B → E",
+        "degrees": "Im → IVm → ♭VII → ♭III",
+        "description": "映画・ドラマBGMによく登場。物悲しく美しい。",
+        "name": "夜想進行",
+      },
+    ],
+    "scaleNotes": [
+      "C#",
+      "D#",
+      "E",
+      "F#",
+      "G#",
+      "A",
+      "B",
+    ],
+    "scales": [
+      {
+        "description": "暗い響き。マイナーキーの基本スケール。",
+        "name": "ナチュラルマイナースケール",
+        "notes": [
+          "C#",
+          "D#",
+          "E",
+          "F#",
+          "G#",
+          "A",
+          "B",
+        ],
+      },
+      {
+        "description": "マイナーから2・6度を抜いた5音。ロック・ブルースの基本。",
+        "name": "マイナーペンタトニック",
+        "notes": [
+          "C#",
+          "E",
+          "F#",
+          "G#",
+          "B",
+        ],
+      },
+      {
+        "description": "マイナーペンタ + ♭5th。最も渋い響き。",
+        "name": "ブルーススケール",
+        "notes": [
+          "C#",
+          "E",
+          "F#",
+          "G",
+          "G#",
+          "B",
+        ],
+      },
+    ],
+  },
+]
+`;
+
+exports[`phraseData > generateTab（全フレーズ × 代表ルート） 1`] = `
+[
+  "7/root/シンプルルート/C
+A|--3---3---3---3-|",
+  "7/root/シンプルルート/E
+A|--7---7---7---7-|",
+  "7/root/シンプルルート/A
+A|--0---0---0---0-|",
+  "7/root/シンプルルート/F#
+A|--9---9---9---9-|",
+  "7/walking/♭7thを経由するライン/C
+A|--3---1---0---1-|",
+  "7/walking/♭7thを経由するライン/E
+A|--7---5---4---3-|",
+  "7/walking/♭7thを経由するライン/A
+A|--0---0---9---8-|",
+  "7/walking/♭7thを経由するライン/F#
+A|--9---7---6---5-|",
+  "7/chord-tone/1→3→5→♭7 アルペジオ/C
+D|----------5---8-|
+A|--3---7---------|",
+  "7/chord-tone/1→3→5→♭7 アルペジオ/E
+D|----------9---0-|
+A|--7---1---------|",
+  "7/chord-tone/1→3→5→♭7 アルペジオ/A
+D|----------2---5-|
+A|--0---4---------|",
+  "7/chord-tone/1→3→5→♭7 アルペジオ/F#
+D|----------1---2-|
+A|--9---1---------|",
+  "m/root/シンプルルート/C
+A|--3---3---3---3-|",
+  "m/root/シンプルルート/E
+A|--7---7---7---7-|",
+  "m/root/シンプルルート/A
+A|--0---0---0---0-|",
+  "m/root/シンプルルート/F#
+A|--9---9---9---9-|",
+  "m/root/オクターブ上下/C
+D|--------0-------|
+A|--3-----------3-|",
+  "m/root/オクターブ上下/E
+D|--------2-------|
+A|--7-----------7-|",
+  "m/root/オクターブ上下/A
+D|--------7-------|
+A|--0-----------0-|",
+  "m/root/オクターブ上下/F#
+D|--------4-------|
+A|--9-----------9-|",
+  "m/walking/クロマチックアプローチ/C
+D|------5---4---3-|
+A|--3-------------|",
+  "m/walking/クロマチックアプローチ/E
+D|------9---8---7-|
+A|--7-------------|",
+  "m/walking/クロマチックアプローチ/A
+D|------2---1---0-|
+A|--0-------------|",
+  "m/walking/クロマチックアプローチ/F#
+D|------1---0---9-|
+A|--9-------------|",
+  "m/chord-tone/1→♭3→5 アルペジオ/C
+D|----------5-----|
+A|--3---6---------|",
+  "m/chord-tone/1→♭3→5 アルペジオ/E
+D|----------9-----|
+A|--7---0---------|",
+  "m/chord-tone/1→♭3→5 アルペジオ/A
+D|----------2-----|
+A|--0---3---------|",
+  "m/chord-tone/1→♭3→5 アルペジオ/F#
+D|----------1-----|
+A|--9---0---------|",
+  "M/root/シンプルルート/C
+A|--3---3---3---3-|",
+  "M/root/シンプルルート/E
+A|--7---7---7---7-|",
+  "M/root/シンプルルート/A
+A|--0---0---0---0-|",
+  "M/root/シンプルルート/F#
+A|--9---9---9---9-|",
+  "M/walking/スケールウォーク/C
+D|----------5---7-|
+A|--3---5---------|",
+  "M/walking/スケールウォーク/E
+D|----------9---1-|
+A|--7---9---------|",
+  "M/walking/スケールウォーク/A
+D|----------2---4-|
+A|--0---2---------|",
+  "M/walking/スケールウォーク/F#
+D|----------1---1-|
+A|--9---1---------|",
+  "M/chord-tone/1→3→5 アルペジオ/C
+D|----------5-----|
+A|--3---7---------|",
+  "M/chord-tone/1→3→5 アルペジオ/E
+D|----------9-----|
+A|--7---1---------|",
+  "M/chord-tone/1→3→5 アルペジオ/A
+D|----------2-----|
+A|--0---4---------|",
+  "M/chord-tone/1→3→5 アルペジオ/F#
+D|----------1-----|
+A|--9---1---------|",
+  "m7/root/シンプルルート/C
+A|--3---3---3---3-|",
+  "m7/root/シンプルルート/E
+A|--7---7---7---7-|",
+  "m7/root/シンプルルート/A
+A|--0---0---0---0-|",
+  "m7/root/シンプルルート/F#
+A|--9---9---9---9-|",
+  "m7/walking/クロマチックアプローチ/C
+D|------5---4---3-|
+A|--3-------------|",
+  "m7/walking/クロマチックアプローチ/E
+D|------9---8---7-|
+A|--7-------------|",
+  "m7/walking/クロマチックアプローチ/A
+D|------2---1---0-|
+A|--0-------------|",
+  "m7/walking/クロマチックアプローチ/F#
+D|------1---0---9-|
+A|--9-------------|",
+  "m7/chord-tone/1→♭3→5→♭7/C
+D|----------5---8-|
+A|--3---6---------|",
+  "m7/chord-tone/1→♭3→5→♭7/E
+D|----------9---0-|
+A|--7---0---------|",
+  "m7/chord-tone/1→♭3→5→♭7/A
+D|----------2---5-|
+A|--0---3---------|",
+  "m7/chord-tone/1→♭3→5→♭7/F#
+D|----------1---2-|
+A|--9---0---------|",
+  "M7/root/シンプルルート/C
+A|--3---3---3---3-|",
+  "M7/root/シンプルルート/E
+A|--7---7---7---7-|",
+  "M7/root/シンプルルート/A
+A|--0---0---0---0-|",
+  "M7/root/シンプルルート/F#
+A|--9---9---9---9-|",
+  "M7/walking/スケールウォーク/C
+D|----------5---7-|
+A|--3---5---------|",
+  "M7/walking/スケールウォーク/E
+D|----------9---1-|
+A|--7---9---------|",
+  "M7/walking/スケールウォーク/A
+D|----------2---4-|
+A|--0---2---------|",
+  "M7/walking/スケールウォーク/F#
+D|----------1---1-|
+A|--9---1---------|",
+  "M7/chord-tone/1→3→5→M7/C
+D|----------5---9-|
+A|--3---7---------|",
+  "M7/chord-tone/1→3→5→M7/E
+D|----------9---1-|
+A|--7---1---------|",
+  "M7/chord-tone/1→3→5→M7/A
+D|----------2---6-|
+A|--0---4---------|",
+  "M7/chord-tone/1→3→5→M7/F#
+D|----------1---3-|
+A|--9---1---------|",
+  "dim/root/ルートを短く/C
+A|--3-----------3-|",
+  "dim/root/ルートを短く/E
+A|--7-----------7-|",
+  "dim/root/ルートを短く/A
+A|--0-----------0-|",
+  "dim/root/ルートを短く/F#
+A|--9-----------9-|",
+  "dim/walking/半音下降ライン/C
+A|--3---2---1---0-|",
+  "dim/walking/半音下降ライン/E
+A|--7---6---5---4-|",
+  "dim/walking/半音下降ライン/A
+A|--0---1---0---9-|",
+  "dim/walking/半音下降ライン/F#
+A|--9---8---7---6-|",
+  "dim/chord-tone/1→♭3→♭5/C
+D|----------4-----|
+A|--3---6---------|",
+  "dim/chord-tone/1→♭3→♭5/E
+D|----------8-----|
+A|--7---0---------|",
+  "dim/chord-tone/1→♭3→♭5/A
+D|----------1-----|
+A|--0---3---------|",
+  "dim/chord-tone/1→♭3→♭5/F#
+D|----------0-----|
+A|--9---0---------|",
+  "aug/root/ルートを短く/C
+A|--3-----------3-|",
+  "aug/root/ルートを短く/E
+A|--7-----------7-|",
+  "aug/root/ルートを短く/A
+A|--0-----------0-|",
+  "aug/root/ルートを短く/F#
+A|--9-----------9-|",
+  "aug/chord-tone/1→3→#5/C
+D|----------6-----|
+A|--3---7---------|",
+  "aug/chord-tone/1→3→#5/E
+D|----------0-----|
+A|--7---1---------|",
+  "aug/chord-tone/1→3→#5/A
+D|----------3-----|
+A|--0---4---------|",
+  "aug/chord-tone/1→3→#5/F#
+D|----------0-----|
+A|--9---1---------|",
+]
+`;
+
+exports[`phraseData > getRootNote / getQualityKey 1`] = `
+[
+  [
+    "C",
+    "C",
+    "M",
+  ],
+  [
+    "Cm",
+    "C",
+    "m",
+  ],
+  [
+    "C7",
+    "C",
+    "7",
+  ],
+  [
+    "Cmaj7",
+    "C",
+    "M7",
+  ],
+  [
+    "CM7",
+    "C",
+    "M7",
+  ],
+  [
+    "Cm7",
+    "C",
+    "m7",
+  ],
+  [
+    "Cdim",
+    "C",
+    "dim",
+  ],
+  [
+    "Cdim7",
+    "C",
+    "dim",
+  ],
+  [
+    "Caug",
+    "C",
+    "aug",
+  ],
+  [
+    "Cm7b5",
+    "C",
+    "dim",
+  ],
+  [
+    "Csus4",
+    "C",
+    "M",
+  ],
+  [
+    "Csus2",
+    "C",
+    "M",
+  ],
+  [
+    "C6",
+    "C",
+    "M",
+  ],
+  [
+    "Cadd9",
+    "C",
+    "M",
+  ],
+  [
+    "C9",
+    "C",
+    "M",
+  ],
+  [
+    "Am",
+    "A",
+    "m",
+  ],
+  [
+    "Am7",
+    "A",
+    "m7",
+  ],
+  [
+    "F",
+    "F",
+    "M",
+  ],
+  [
+    "Fmaj7",
+    "F",
+    "M7",
+  ],
+  [
+    "G",
+    "G",
+    "M",
+  ],
+  [
+    "G7",
+    "G",
+    "7",
+  ],
+  [
+    "Em",
+    "E",
+    "m",
+  ],
+  [
+    "Em7",
+    "E",
+    "m7",
+  ],
+  [
+    "D",
+    "D",
+    "M",
+  ],
+  [
+    "Dm7",
+    "D",
+    "m7",
+  ],
+  [
+    "Bb",
+    "A#",
+    "M",
+  ],
+  [
+    "Bbmaj7",
+    "A#",
+    "M7",
+  ],
+  [
+    "Eb",
+    "D#",
+    "M",
+  ],
+  [
+    "Ab",
+    "G#",
+    "M",
+  ],
+  [
+    "Db",
+    "C#",
+    "M",
+  ],
+  [
+    "Gb",
+    "F#",
+    "M",
+  ],
+  [
+    "F#m",
+    "F#",
+    "m",
+  ],
+  [
+    "F#m7b5",
+    "F#",
+    "dim",
+  ],
+  [
+    "C#m",
+    "C#",
+    "m",
+  ],
+  [
+    "G#m",
+    "G#",
+    "m",
+  ],
+  [
+    "Bm7-5",
+    "B",
+    "m7",
+  ],
+  [
+    "B",
+    "B",
+    "M",
+  ],
+  [
+    "C/E",
+    "C",
+    "M",
+  ],
+  [
+    "C/G",
+    "C",
+    "M",
+  ],
+  [
+    "D/F#",
+    "D",
+    "M",
+  ],
+  [
+    "G/B",
+    "G",
+    "M",
+  ],
+  [
+    "Am/G",
+    "A",
+    "m",
+  ],
+  [
+    "Bb/D",
+    "A#",
+    "M",
+  ],
+  [
+    "E♭",
+    "E",
+    "M",
+  ],
+  [
+    "F♯m",
+    "F",
+    "m",
+  ],
+  [
+    "Fb",
+    "E",
+    "M",
+  ],
+  [
+    "Cb",
+    "B",
+    "M",
+  ],
+]
+`;
+
+exports[`scoreParser > buildSong 1`] = `
+{
+  "artist": "テスト",
+  "capo": 0,
+  "key": "C",
+  "rawText": "C G Am F
+あいうえお
+F G
+かきくけこ
+C/E F G C
+
+Am F G C",
+  "sections": [
+    {
+      "id": "section-0",
+      "label": "Aメロ",
+      "lines": [
+        {
+          "chords": [
+            {
+              "bass": undefined,
+              "name": "C",
+              "position": 0,
+              "quality": "",
+              "root": "C",
+            },
+            {
+              "bass": undefined,
+              "name": "G",
+              "position": 1,
+              "quality": "",
+              "root": "G",
+            },
+            {
+              "bass": undefined,
+              "name": "Am",
+              "position": 2,
+              "quality": "m",
+              "root": "A",
+            },
+            {
+              "bass": undefined,
+              "name": "F",
+              "position": 3,
+              "quality": "",
+              "root": "F",
+            },
+          ],
+          "isChordOnly": false,
+          "lyric": "あいうえお",
+        },
+        {
+          "chords": [
+            {
+              "bass": undefined,
+              "name": "F",
+              "position": 0,
+              "quality": "",
+              "root": "F",
+            },
+            {
+              "bass": undefined,
+              "name": "G",
+              "position": 1,
+              "quality": "",
+              "root": "G",
+            },
+          ],
+          "isChordOnly": false,
+          "lyric": "かきくけこ",
+        },
+      ],
+      "type": "verse",
+      "warnings": [],
+    },
+    {
+      "id": "section-1",
+      "label": "サビ",
+      "lines": [
+        {
+          "chords": [
+            {
+              "bass": "E",
+              "name": "C/E",
+              "position": 0,
+              "quality": "",
+              "root": "C",
+            },
+            {
+              "bass": undefined,
+              "name": "F",
+              "position": 1,
+              "quality": "",
+              "root": "F",
+            },
+            {
+              "bass": undefined,
+              "name": "G",
+              "position": 2,
+              "quality": "",
+              "root": "G",
+            },
+            {
+              "bass": undefined,
+              "name": "C",
+              "position": 3,
+              "quality": "",
+              "root": "C",
+            },
+          ],
+          "isChordOnly": true,
+          "lyric": "",
+        },
+        {
+          "chords": [],
+          "isChordOnly": false,
+          "lyric": "",
+        },
+        {
+          "chords": [
+            {
+              "bass": undefined,
+              "name": "Am",
+              "position": 0,
+              "quality": "m",
+              "root": "A",
+            },
+            {
+              "bass": undefined,
+              "name": "F",
+              "position": 1,
+              "quality": "",
+              "root": "F",
+            },
+            {
+              "bass": undefined,
+              "name": "G",
+              "position": 2,
+              "quality": "",
+              "root": "G",
+            },
+            {
+              "bass": undefined,
+              "name": "C",
+              "position": 3,
+              "quality": "",
+              "root": "C",
+            },
+          ],
+          "isChordOnly": true,
+          "lyric": "",
+        },
+      ],
+      "type": "chorus",
+      "warnings": [
+        {
+          "label": "ベース音確認",
+          "type": "slash",
+        },
+      ],
+    },
+  ],
+  "songAnalysis": undefined,
+  "title": "テスト曲",
+}
+`;

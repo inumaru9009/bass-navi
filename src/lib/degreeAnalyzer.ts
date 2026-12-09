@@ -72,8 +72,9 @@ export function getDegreeMap(keyStr: string): Record<string, string> {
   const tonic = keyStr.replace("m", "");
 
   try {
-    const scale = isMinor ? Key.minorKey(tonic) : Key.majorKey(tonic);
-    const chords = isMinor ? scale.natural.chords : scale.chords;
+    const chords: readonly string[] = isMinor
+      ? Key.minorKey(tonic).natural.chords
+      : Key.majorKey(tonic).chords;
     const degreeLabels = isMinor
       ? ["Im", "IIm♭5", "♭III", "IVm", "Vm", "♭VI", "♭VII"]
       : ["I", "IIm", "IIIm", "IV", "V", "VIm", "VIIm♭5"];
