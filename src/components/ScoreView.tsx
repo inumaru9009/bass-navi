@@ -9,6 +9,7 @@ import ChordModal from "./ChordModal";
 import KeyInfoSheet from "./KeyInfoSheet";
 import SectionBlock from "./SectionBlock";
 import Tooltip from "./Tooltip";
+import PlayMode from "./play/PlayMode";
 
 type Props = {
   song: Song;
@@ -20,6 +21,7 @@ export default function ScoreView({ song, onBack }: Props) {
   const [showKeyInfo, setShowKeyInfo] = useState(false);
   const [showHints, setShowHints] = useState(false);
   const [showSounding, setShowSounding] = useState(true);
+  const [playing, setPlaying] = useState(false);
   const [headerHeight, setHeaderHeight] = useState(112);
   const headerRef = useRef<HTMLDivElement>(null);
 
@@ -54,6 +56,12 @@ export default function ScoreView({ song, onBack }: Props) {
           <span className="text-white font-bold text-sm truncate max-w-xs">
             {song.title}
           </span>
+          <button
+            onClick={() => setPlaying(true)}
+            className="bg-root text-bg font-bold text-sm px-3 py-1.5 rounded-full"
+          >
+            ▶ プレイ
+          </button>
           <div className="flex items-center gap-2">
             {song.key ? (
               <button
@@ -137,6 +145,16 @@ export default function ScoreView({ song, onBack }: Props) {
           />
         ))}
       </div>
+
+      {/* プレイモード */}
+      {playing && (
+        <PlayMode
+          song={song}
+          transposeBy={transposeBy}
+          degreeMap={degreeMap}
+          onExit={() => setPlaying(false)}
+        />
+      )}
 
       {/* コードモーダル */}
       {selectedChord && (

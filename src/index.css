@@ -22,13 +22,37 @@
   --font-chord: "Barlow Semi Condensed", "Inter Tight", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
 
   /* 80cm先から読むための文字サイズ */
-  --text-now: clamp(96px, 22vw, 160px);  /* 今のコード */
-  --text-next: clamp(48px, 12vw, 56px);  /* 次のコード */
+  --text-now: clamp(96px, 22vw, 160px);     /* 今のコード */
+  --text-now-xl: clamp(120px, 30vw, 200px); /* 今のコード（補助を消したとき） */
+  --text-next-chord: clamp(48px, 12vw, 56px); /* 次のコード（色の next と名前がぶつからないよう -chord） */
   --text-play: 28px;                     /* 演奏中に読ませる最小サイズ */
 
   --radius-card: 12px;
   --spacing-tap: 48px;       /* タップ領域の最小 */
   --spacing-tap-play: 64px;  /* 演奏中のタップ領域の最小 */
+}
+
+/* プレイモードのアニメーション（演奏の邪魔にならないよう短く控えめに） */
+@keyframes play-enter {
+  from { transform: translateY(8px); opacity: 0.4; }
+  to   { transform: none; opacity: 1; }
+}
+.play-enter { animation: play-enter 160ms ease-out; }
+
+@keyframes play-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+.play-pulse { animation: play-pulse 600ms ease-in-out 2; }
+
+@keyframes play-peek-ring {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: 94.2; }
+}
+.play-peek-ring { animation: play-peek-ring 1500ms linear forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .play-enter, .play-pulse { animation: none; }
 }
 
 @media print {
