@@ -56,16 +56,20 @@ export function fretOnString(str: BassString, semitone: number): number {
 /** クオリティ文字列を正規キーに変換（例: "m7(9)" → "m7"） */
 export function resolveQualityKey(quality: string): string {
   if (!quality) return "";
-  if (quality.includes("m7b5")) return "m7b5";
+  // ハーフディミニッシュ: m7b5 / m7-5 / m7(b5) / m7(-5) / ø
+  if (/m7(?:b5|-5|\((?:b|-)5\))/.test(quality) || quality.includes("ø")) return "m7b5";
   if (quality.includes("dim7")) return "dim7";
-  if (quality.includes("dim"))  return "dim";
-  if (quality.includes("aug"))  return "aug";
+  if (quality.includes("dim") || quality.startsWith("°")) return "dim";
+  if (quality.includes("aug") || quality.startsWith("+")) return "aug";
+  // sus は3度がないので 7 より先に判定（7sus4 → sus4）
+  if (quality.includes("sus4") || quality === "sus") return "sus4";
+  if (quality.includes("sus2")) return "sus2";
+  // マイナーメジャーセブンス（mM7, mmaj7）は3度が短3度なのでマイナー扱い
+  if (/^m(?:M|maj)7/.test(quality)) return "m";
   if (quality.includes("maj7") || quality.includes("M7")) return "maj7";
   if (quality.includes("m7"))   return "m7";
   if (quality.includes("m"))    return "m";
   if (quality.includes("7"))    return "7";
-  if (quality.includes("sus4")) return "sus4";
-  if (quality.includes("sus2")) return "sus2";
   if (quality.includes("6"))    return "6";
   if (quality.includes("add9") || quality.includes("add2")) return "add9";
   return "";

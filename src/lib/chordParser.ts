@@ -23,7 +23,14 @@ function useFlatNotation(originalRoot: string, normalizedRoot: string): boolean 
 }
 
 function normalizeChordStr(str: string): string {
-  return str.replace(/♭/g, "b").replace(/♯/g, "#").trim();
+  return str
+    .replace(/♭/g, "b")
+    .replace(/[♯＃]/g, "#")
+    .replace(/（/g, "(")
+    .replace(/）/g, ")")
+    .replace(/＋/g, "+")
+    .replace(/[−–]/g, "-")
+    .trim();
 }
 
 export function parseChord(chordStr: string): ChordToken {
@@ -44,7 +51,11 @@ export function parseChord(chordStr: string): ChordToken {
   return { name: chordStr, root, bass, quality, position: 0 };
 }
 
-const chordPattern = /^[A-G][b#]?(m|maj|min|aug|dim|sus|add)?[0-9]*(b5|#5|#9|b9|b13|#11)?(\/[A-G][b#]?)?$/;
+// コード名の判定。U-FRETで使われる表記（CM7, Bm7-5, Am7(9), D7sus4, AmM7, G+ など）を受け付ける。
+// 種類の部分は決まった部品の繰り返しだけを許し、英単語（Bad, Add, Face など）は弾く。
+// 数字は1桁ずつの部品にして、長い入力でもバックトラックが爆発しないようにしている。
+const QUALITY_PART = String.raw`(?:maj|Maj|min|mi|M|m|dim|aug|sus|add|omit|alt|\+|-|°|ø|[b#][0-9]|[0-9]|\((?:[b#+-]?[0-9]{1,2}|omit[0-9]|maj7|M7)(?:,[b#+-]?[0-9]{1,2})*\))`;
+const chordPattern = new RegExp(String.raw`^[A-G][b#]?${QUALITY_PART}*(?:\/[A-G][b#]?)?$`);
 
 export function isChordLine(line: string): boolean {
   const cleaned = normalizeChordStr(line.trim());
@@ -148,7 +159,24 @@ const CHORD_TONES: Record<string, number[]> = {
   "sus": [0, 5, 7], "13": [0, 4, 7, 10, 14, 21], "maj13": [0, 4, 7, 11, 14, 21],
   "m11": [0, 3, 7, 10, 14, 17], "11": [0, 4, 7, 10, 14, 17], "add2": [0, 2, 4, 7],
   "madd9": [0, 3, 7, 14], "5": [0, 7], "aug7": [0, 4, 8, 10], "m13": [0, 3, 7, 10, 14, 21],
+  "mM7": [0, 3, 7, 11], "7sus4(9)": [0, 5, 7, 10, 14],
 };
+
+/**
+ * クオリティ表記 → 構成音（ルートからの半音数）。
+ * 表にそのまま無い表記（m7(9), m7-5, M7 など）は、カッコを外した形 → 正規キーの順に探す。
+ */
+function chordTones(quality: string): number[] {
+  // (b5) (-5) (#5) (+5) は5度そのものを変えるので、カッコを外さず正規キーで判定する
+  const altersFifth = /\((?:b|-|#|\+)5\)/.test(quality);
+  const withoutTension = altersFifth ? undefined : quality.replace(/\(.*\)$/, "");
+  return (
+    CHORD_TONES[quality] ??
+    (withoutTension !== undefined ? CHORD_TONES[withoutTension] : undefined) ??
+    CHORD_TONES[resolveQualityKey(quality)] ??
+    CHORD_TONES[""]
+  );
+}
 
 const INTERVAL_ROLES: Record<number, { name: string; role: string }> = {
   0:  { name: "ルート",  role: "土台。必ず弾く" },
@@ -169,8 +197,7 @@ const INTERVAL_ROLES: Record<number, { name: string; role: string }> = {
 function getSafeNotes(root: string, quality: string, noteArr: readonly string[]): string[] {
   const rootIdx = noteIndex(root);
   if (rootIdx === -1) return [root];
-  const intervals = CHORD_TONES[quality] ?? CHORD_TONES[""] ?? [0, 4, 7];
-  return intervals.map(i => noteArr[(rootIdx + i) % 12]);
+  return chordTones(quality).map(i => noteArr[(rootIdx + i) % 12]);
 }
 
 export function getChordDetail(token: ChordToken): ChordDetail {
@@ -187,7 +214,7 @@ export function getChordDetail(token: ChordToken): ChordDetail {
   const positions = buildAllPositions(root, token.quality);
 
   const rootIdx = noteIndex(normalizedTokenRoot);
-  const intervals = CHORD_TONES[token.quality] ?? CHORD_TONES[""] ?? [0, 4, 7];
+  const intervals = chordTones(token.quality);
   const noteRoles: NoteRole[] = rootIdx === -1 ? [] : intervals.map(i => ({
     note: noteArr[(rootIdx + i) % 12],
     intervalName: INTERVAL_ROLES[i]?.name ?? `${i}th`,

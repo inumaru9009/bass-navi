@@ -79,8 +79,8 @@ export function getRootNote(chordName: string): string {
  * コード名からクオリティキーを取得する
  */
 export function getQualityKey(chordName: string): string {
-  if (/m7b5|dim7|dim/.test(chordName)) return "dim";
-  if (/aug/.test(chordName)) return "aug";
+  if (/m7b5|m7-5|m7\((?:b|-)5\)|ø|dim7|dim/.test(chordName)) return "dim";
+  if (/aug|^[A-G][b#]?\+/.test(chordName)) return "aug";
   if (/mM7|m7/.test(chordName)) return "m7";
   if (/M7|maj7/.test(chordName)) return "M7";
   if (/m/.test(chordName)) return "m";
