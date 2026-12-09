@@ -6,6 +6,7 @@ import { getDegreeLabel, getDegreeFunction } from "../lib/degreeAnalyzer";
 import { getLinePlays, transposeToken } from "../lib/bassPlayUtils";
 import BassPlayHint from "./BassPlayHints";
 import Tooltip from "./Tooltip";
+import ChordName from "./ui/ChordName";
 
 const degreeFunctionColors: Record<string, string> = {
   tonic:       "bg-yellow-600 text-black hover:bg-yellow-400",
@@ -88,7 +89,7 @@ export default function SectionBlock({
                           onClick={() => onChordTap(chord)}
                           className={`text-sm font-mono font-bold px-2 py-0.5 rounded transition-colors ${colorClass}`}
                         >
-                          {chord.name}
+                          <ChordName name={chord.name} variant="compact" />
                         </button>
                         {degree && (
                           <Tooltip content={getDegreeTooltip(degree, degreeFunc)}>

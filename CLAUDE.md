@@ -54,6 +54,15 @@ Claude.ai で方針を決めてから指示書を渡すこと。指示書には�
 
 ---
 
+## コード構成の決まり（土台整備で導入）
+
+- 音名・弦・クオリティの定義は `src/lib/music/theory.ts` だけに置く。各ファイルで `NOTES` や `OPEN_STRINGS` を再定義しない
+- コード名の表示は `src/components/ui/ChordName.tsx` を使う（本文サイズは `variant="compact"`、プレイモードなど大きな表示は `display`）
+- 色・文字サイズはデザイントークン（`src/index.css` の `@theme`）を使う。仕様は `docs/service-plan.md` 6章
+- 曲は `src/lib/song/songStore.ts` のライブラリに保存する。曲IDは `makeSongId`（曲名＋アーティスト）、コード出現位置は `chordRef`
+- Gemini はサーバー（`api/analyze.ts`）からだけ呼ぶ。キーは環境変数 `GEMINI_API_KEY`（Vercel とローカルの `.env.local`）。`VITE_` 付きの変数にキーを入れない（ブラウザに露出する）
+- 音楽ロジックを変えたら `npm test` でスナップショット差分を確認する。意図した差分だけなら `npx vitest run -u` で更新
+
 ## デバッグのアプローチ
 
 - 「表示がおかしい」系の問題は、まず実データをコンソールで確認してから修正する
@@ -70,7 +79,8 @@ Claude.ai で方針を決めてから指示書を渡すこと。指示書には�
 | スタイル | Tailwind CSS v4 |
 | AI解析 | Gemini API（gemini-2.5-flash、thinkingBudget: 0） |
 | 音楽理論 | Tonal.js |
-| デプロイ | Vercel（main ブランチ自動デプロイ） |
+| テスト・型 | Vitest（`npm test`）、TypeScript strict（`npm run typecheck`、`npm run build` でも実行） |
+| デプロイ | Vercel（main ブランチ自動デプロイ）。`api/` は Vercel Functions |
 
 ---
 

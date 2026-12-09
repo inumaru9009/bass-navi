@@ -1,5 +1,36 @@
 @import "tailwindcss";
 
+/*
+ * デザイントークン（docs/service-plan.md 6章）
+ * 使い方: bg-bg / bg-surface / text-ink / text-root / text-next / font-chord / text-now など
+ * 色だけに意味を持たせず、記号や言葉を必ず併記すること。
+ */
+@theme {
+  --color-bg: #0e1014;
+  --color-surface: #181b21;
+  --color-ink: #f2efe8;      /* 主要な文字（純白は使わない） */
+  --color-ink-2: #a3aab5;    /* 補助の文字 */
+  --color-ink-3: #6b7280;    /* 飾りのみ。読ませる文字には使わない */
+  --color-root: #ffc233;     /* 今弾く音 ● （黄色はルート専用） */
+  --color-next: #4fd8f0;     /* 次に弾く音 ○ */
+  --color-tonic: #34d399;    /* ■ 落ち着く */
+  --color-subdom: #7ab4ff;   /* ▲ 広がる */
+  --color-dominant: #ff7a85; /* ◆ 戻りたい */
+  --color-alert: #f472d0;    /* ⚑ 分数コード・転調・ブレイクの予告 */
+  --color-fretboard-string: #5a606b;
+
+  --font-chord: "Barlow Semi Condensed", "Inter Tight", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+
+  /* 80cm先から読むための文字サイズ */
+  --text-now: clamp(96px, 22vw, 160px);  /* 今のコード */
+  --text-next: clamp(48px, 12vw, 56px);  /* 次のコード */
+  --text-play: 28px;                     /* 演奏中に読ませる最小サイズ */
+
+  --radius-card: 12px;
+  --spacing-tap: 48px;       /* タップ領域の最小 */
+  --spacing-tap-play: 64px;  /* 演奏中のタップ領域の最小 */
+}
+
 @media print {
   /* 固定ヘッダーを非表示 */
   .fixed { display: none !important; }
